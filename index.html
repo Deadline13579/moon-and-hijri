@@ -178,12 +178,12 @@ blockquote{margin:16px 0 0;padding:16px;background:var(--mid);border-radius:12px
 <p class="fine soft">Hadith numbers follow the standard numbering, with Sahih Muslim by Abd al-Baqi’s numbers. Some apps and websites number them differently. The English gives the meaning and is not a word-for-word translation. For rulings, ask a scholar you trust.</p></div></section>
 <style>
 #stars{background:var(--deep)}#stars .in{display:grid;gap:18px 40px}#stars .in>*{min-width:0}
-#stn{margin-top:4px}#fv{width:100%;display:block;border-radius:16px;margin-top:14px;background:#000000}#sm{width:100%;max-width:400px;margin:auto;display:block}
+#stn{margin-top:4px}.pic{width:100%;display:block;border-radius:16px;margin-top:10px;background:#000000}#cc{font-size:15px;margin-top:8px}#stars h4{font-size:20px!important;margin-top:26px!important}#sm1{margin-top:16px}#sm1 summary{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;background:#1f3159;cursor:pointer;list-style:none}#sm1 summary::-webkit-details-marker{display:none}#sm1 summary::after{content:'+';margin-left:10px;color:var(--hot);font-size:20px}#sm1[open] summary::after{content:'−'}.nums{list-style:none;padding:0;margin:12px 0 0;counter-reset:n}.nums li{counter-increment:n;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;margin-top:8px}.nums li::before{content:counter(n);width:28px;height:28px;border-radius:50%;background:var(--hot);color:#04102b;font-weight:600;font-size:15px;display:grid;place-items:center}.nums b{font-weight:600}#sm{width:100%;max-width:400px;margin:auto;display:block}
 #stars h3{font:600 28px/1.15 "Reem Kufi",sans-serif;margin:18px 0 0}#stars h3 [lang=ar]{color:var(--hot);font-size:26px}#sf{font-size:19px;font-weight:600;line-height:1.4;margin-top:6px}
 #so{margin:12px 0 0;padding-left:22px}#so li{padding-left:4px;margin-top:8px}#sx{margin-top:12px}
 #stars .row button{padding:0 8px}#sgo,#scb{margin-top:14px;background:var(--hot);color:#04102b;font-weight:600}#scs{font-size:15px;margin-top:8px}
-#sl{display:grid;gap:8px;margin-top:12px}#sl button{border-radius:14px;padding:10px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;text-align:left;align-items:center}
-#sl b{font-weight:600;font-size:17px}#sl [lang=ar]{font-size:21px;line-height:1.4}#sl small{font-size:14px;color:#c6cfe2;grid-column:1/-1}#sl [aria-pressed=true]{box-shadow:0 0 0 2px var(--hot)}
+#sl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;scroll-margin-top:12px}#sl button{border-radius:14px;padding:8px 8px 8px 6px;display:grid;grid-template-columns:42px minmax(0,1fr);gap:0 6px;text-align:left;align-items:center}
+#sl svg{width:42px;height:42px;grid-row:1/3}#sl b{font-weight:600;font-size:15px;line-height:1.25;align-self:end}#sl small{font-size:13px;line-height:1.3;color:#c6cfe2;align-self:start}#sl [aria-pressed=true]{background:#1d3566;box-shadow:0 0 0 2px var(--hot)}
 #slot-stars #tc{margin-top:20px}#stars h2+p{margin-top:2px}.sq{border-top:1px solid var(--mid);padding-top:18px}.sq p+p{margin-top:8px}.sq [lang=ar]{font-size:23px;line-height:1.9}
 @media(min-width:820px){#stars .in{grid-template-columns:1fr 1fr}.sq{grid-column:1/-1}}
 </style>
@@ -193,14 +193,15 @@ blockquote{margin:16px 0 0;padding:16px;background:var(--mid);border-radius:12px
 #stars h4{font-size:17px;font-weight:600;margin:22px 0 0}
 </style>
 <section class="band" id="stars" data-tab="stars" hidden><div class="in">
-<div><h2>Find directions by the stars</h2><p id="stn" class="soft" aria-live="polite"></p>
-<svg id="fv" viewBox="0 0 360 330" role="img" aria-label="The chosen stars above the horizon, with a dashed line to the direction they show"></svg>
-<div class="row" style="margin-top:14px"><button id="hp">− 1 hour</button><button id="hw">Now</button><button id="hn">+ 1 hour</button></div><h3 id="sh3"></h3><p id="sf"></p>
-<div class="cmp"><p class="ct" id="sct"></p><svg id="scd" viewBox="-118 -124 236 232" aria-hidden="true"></svg><button id="scb" hidden>Start live compass</button><p id="scs" class="soft"></p></div><div id="sk"></div><h4>What to look for</h4><ol id="so"></ol><div id="se"></div><p id="sx" class="soft"></p><button id="sgo"></button>
-</div>
-<div><h2>Choose your stars</h2><p class="soft" id="sgn"></p><div id="sl"></div></div>
+<div><h2>Find directions by the stars</h2><p class="soft" id="sgn"></p><div id="sl"></div>
+<h3 id="sh3"></h3><p id="sf"></p>
+<h4>The shape to find</h4><p id="sq"></p><svg id="cu" class="pic" viewBox="0 0 360 300" role="img" aria-label="Close-up of the chosen stars with their names"></svg><p id="cc" class="soft"></p>
+<h4>The direction it shows</h4><p id="stn" class="soft" aria-live="polite"></p>
+<svg id="fv" class="pic" viewBox="0 0 360 300" role="img" aria-label="The chosen stars above the horizon, with a blue dots to the direction they show"></svg>
+<ol id="fs" class="nums"></ol><div class="row" style="margin-top:14px"><button id="hp">− 1 hour</button><button id="hw">Now</button><button id="hn">+ 1 hour</button></div><button id="sgo"></button>
+<div class="cmp"><p class="ct" id="sct"></p><svg id="scd" viewBox="-118 -124 236 232" aria-hidden="true"></svg><button id="scb" hidden>Start live compass</button><p id="scs" class="soft"></p></div><div id="sk"></div><div id="se"></div><details id="sm1"><summary>More about this guide</summary><ol id="so"></ol><p id="sx" class="soft"></p></details></div>
 <div><h2>The whole sky</h2><p class="soft" id="smt"></p><svg id="sm" viewBox="-200 -200 400 400" role="img" aria-label="Map of the guide stars above you"></svg>
-<p class="soft" style="font-size:15px">The edge of the circle is the horizon and the middle is straight above you. The directions match the ground around you, so the star shapes look flipped here. The picture above shows them as you will see them.</p><div id="slot-stars"></div></div>
+<p class="soft" style="font-size:15px">The edge of the circle is the horizon and the middle is straight above you. The directions match the ground around you, so the star shapes look flipped here. The pictures of each guide show them as you will see them.</p><div id="slot-stars"></div></div>
 <div class="sq"><blockquote style="margin-top:0"><p lang="ar" dir="rtl">وَهُوَ الَّذِي جَعَلَ لَكُمُ النُّجُومَ لِتَهْتَدُوا بِهَا فِي ظُلُمَاتِ الْبَرِّ وَالْبَحْرِ</p><p>It is He who made the stars for you, so that you may find your way by them in the darkness of land and sea.</p><cite><b>Qur’an, al-An‘am 6:97</b></cite></blockquote>
 <p style="margin-top:16px">Qatadah, an early scholar, said the stars were created for three things: to beautify the sky, to be thrown at the devils, and as signs to find the way by. Whoever claims more than that about them is mistaken. <b>Sahih al-Bukhari, Book of the Beginning of Creation, chapter on the stars</b></p>
 <p class="soft">These directions are worked out for <span class="pn">Malé</span>. Clouds, haze and bright lights can hide stars. At sea, use the stars only as a backup and carry a compass and GPS.</p></div>
@@ -494,12 +495,12 @@ function dome(){
 const STR={"orion":[[88.79,7.41,0.45],[81.28,6.35,1.64],[83.78,9.93,3.39],[83,-0.3,2.25],[84.05,-1.2,1.69],[85.19,-1.94,1.74],[86.94,-9.67,2.07],[78.63,-8.2,0.18]],"cross":[[186.65,-63.1,0.77],[187.79,-57.11,1.59],[191.93,-59.69,1.25],[183.79,-58.75,2.79],[219.9,-60.83,-0.01],[210.96,-60.37,0.61]],"dipper":[[165.93,61.75,1.81],[165.46,56.38,2.34],[178.46,53.69,2.41],[183.86,57.03,3.32],[193.51,55.96,1.76],[200.98,54.93,2.23],[206.89,49.31,1.85]],"cass":[[2.29,59.15,2.28],[10.13,56.54,2.24],[14.18,60.72,2.15],[21.45,60.24,2.66],[28.6,63.67,3.35]],"aquila":[[297.7,8.87,0.76],[296.56,10.61,2.72],[298.83,6.41,3.71],[291.37,3.11,3.36],[286.35,13.86,2.99],[302.83,-0.82,3.24],[286.56,-4.88,3.43]],"canopus":[[95.99,-52.7,-0.62],[101.29,-16.72,-1.44]],"pole":[[37.95,89.26,1.97]]},BG=[[2.1,29.1,2.1],[2.3,59.1,2.3],[3.3,15.2,2.8],[6.4,-77.3,2.8],[6.6,-42.3,2.4],[10.1,56.5,2.2],[10.9,-18,2],[14.2,60.7,2.2],[17.4,35.6,2.1],[21.5,60.2,2.7],[24.4,-57.2,0.5],[28.7,20.8,2.6],[29.7,-61.6,2.9],[31,42.3,2.1],[31.8,23.5,2],[32.4,35,3],[38,89.3,2],[44.6,-40.3,2.9],[45.6,4.1,2.5],[46.2,53.5,2.9],[47,41,2.1],[51.1,49.9,1.8],[56.9,24.1,2.9],[58.5,31.9,2.8],[59.5,40,2.9],[59.5,-13.5,3],[69,16.5,0.9],[74.2,33.2,2.7],[77,-5.1,2.8],[78.6,-8.2,0.2],[79.2,46,0.1],[81.3,6.3,1.6],[81.6,28.6,1.7],[82.1,-20.8,2.8],[83,-0.3,2.3],[83.2,-17.8,2.6],[83.9,-5.9,2.8],[84.1,-1.2,1.7],[84.4,21.1,3],[84.9,-34.1,2.7],[85.2,-1.9,1.7],[86.9,-9.7,2.1],[88.8,7.4,0.5],[89.9,44.9,1.9],[89.9,37.2,2.7],[95.7,-18,2],[95.7,22.5,2.9],[96,-52.7,-0.6],[99.4,16.4,1.9],[101.3,-16.7,-1.4],[102.5,-50.6,2.9],[104.7,-29,1.5],[107.1,-26.4,1.8],[109.3,-37.1,2.7],[111,-29.3,2.5],[111.8,8.3,2.9],[113.6,31.9,1.6],[114.8,5.2,0.4],[116.3,28,1.2],[120.9,-40,2.2],[121.9,-24.3,2.8],[122.4,-47.3,1.8],[125.6,-59.5,1.9],[131.2,-54.7,1.9],[137,-43.4,2.2],[138.3,-69.7,1.7],[139.3,-59.3,2.2],[140.5,-55,2.5],[141.9,-8.7,2],[146.5,23.8,3],[146.8,-65.1,2.9],[152.1,12,1.4],[155,19.8,2],[160.7,-64.4,2.7],[161.7,-49.4,2.7],[165.5,56.4,2.3],[165.9,61.8,1.8],[167.4,44.5,3],[168.5,20.5,2.6],[177.3,14.6,2.1],[178.5,53.7,2.4],[182.1,-50.7,2.6],[183.8,-58.7,2.8],[184,-17.5,2.6],[186.6,-63.1,0.8],[187.5,-16.5,2.9],[187.8,-57.1,1.6],[188.6,-23.4,2.7],[189.3,-69.1,2.7],[190.4,-49,2.2],[190.4,-1.4,2.7],[191.9,-59.7,1.3],[193.5,56,1.8],[194,38.3,2.9],[195.5,11,2.9],[199.7,-23.2,3],[200.1,-36.7,2.8],[201,54.9,2.2],[201.3,-11.2,1],[205,-53.5,2.3],[206.9,49.3,1.9],[208.7,18.4,2.7],[208.9,-47.3,2.6],[211,-60.4,0.6],[211.7,-36.4,2.1],[213.9,19.2,0],[218.9,-42.2,2.3],[219.9,-60.8,1.4],[219.9,-60.8,0],[220.5,-47.4,2.3],[221.2,27.1,2.4],[222.7,74.2,2.1],[222.7,-16,2.8],[224.6,-43.1,2.7],[229.3,-9.4,2.6],[229.7,-68.7,2.9],[230.2,71.8,3],[233.7,26.7,2.2],[233.8,-41.2,2.8],[236.1,6.4,2.6],[238.8,-63.4,2.8],[239.7,-26.1,2.9],[240.1,-22.6,2.3],[241.4,-19.8,2.6],[243.6,-3.7,2.7],[245.3,-25.6,2.9],[246,61.5,2.7],[247.4,-26.4,1.1],[247.6,21.5,2.8],[249,-28.2,2.8],[249.3,-10.6,2.5],[250.3,31.6,2.8],[252.2,-69,1.9],[252.5,-34.3,2.3],[253,-38,3],[257.6,-15.7,2.4],[258.7,14.4,2.8],[261.3,-55.5,2.8],[262.6,52.3,2.8],[262.7,-37.3,2.7],[263,-49.9,2.8],[263.4,-37.1,1.6],[263.7,12.6,2.1],[264.3,-43,1.9],[265.6,-39,2.4],[265.9,4.6,2.8],[266.9,-40.1,3],[269.2,51.5,2.2],[271.5,-30.4,3],[275.2,-29.8,2.7],[276,-34.4,1.8],[277,-25.4,2.8],[279.2,38.8,0],[283.8,-26.3,2.1],[285.7,-29.9,2.6],[286.4,13.9,3],[287.4,-21,2.9],[296.2,45.1,2.9],[296.6,10.6,2.7],[297.7,8.9,0.8],[305.6,40.3,2.2],[306.4,-56.7,1.9],[310.4,45.3,1.3],[311.6,34,2.5],[319.6,62.6,2.5],[322.9,-5.6,2.9],[326,9.9,2.4],[326.8,-16.1,2.9],[328.5,-37.4,3],[331.4,-0.3,3],[332.1,-47,1.7],[334.6,-60.3,2.9],[340.7,-46.9,2.1],[340.8,30.2,2.9],[344.4,-29.6,1.2],[345.9,28.1,2.4],[346.2,15.2,2.5]];
 // l: lines, k: stars that must be clear of the haze, m: the star that is followed
 const GD={
-  orion:{n:'Orion',a:'الجبار',f:'east and west',b:'December to April',m:3,k:[3],l:[[2,0],[2,1],[0,5],[1,3],[3,4],[4,5],[5,6],[3,7],[6,7]],s:['Find three bright stars close together in a short, straight row. This is Orion’s belt.']},
-  aquila:{n:'Aquila, the eagle',a:'العقاب',f:'east and west',b:'July to November',m:0,k:[0],l:[[1,0],[0,2],[0,3],[3,4],[3,6],[2,5]],t:['Altair',0],s:['Find Altair, a bright star with a fainter star close on each side, like a short row of three.']},
-  cross:{n:'Southern Cross',a:'الصليب الجنوبي',f:'south',b:'April to July',m:0,k:[0,1,2],l:[[1,0],[2,3]],s:['Find four stars in a small cross. Two very bright stars beside it point towards it. That is how you know it is the right cross.','Follow the long side from the top star through the foot star, and keep going down to the horizon.']},
-  canopus:{n:'Canopus',a:'سهيل',f:'south',b:'January to April',m:0,k:[0],l:[[1,0]],t:['Canopus',0,'Sirius',1],s:['Find Sirius, the brightest star in the night sky. Then look about three and a half fists further south for the next brightest star. This is Canopus, known to the Arabs as Suhail.']},
-  dipper:{n:'Big Dipper',a:'بنات نعش الكبرى',f:'north',b:'March to July',m:0,k:[0,1],l:[[0,1],[1,2],[2,3],[3,0],[3,4],[4,5],[5,6]],s:['Find seven stars shaped like a ladle: four make the bowl and three make the handle.','Take the two stars at the front of the bowl. Follow the line they make, out of the open top of the bowl, for about five times the gap between them. It leads to the Pole Star.']},
-  cass:{n:'Cassiopeia',a:'ذات الكرسي',f:'north',b:'October to January',m:2,k:[1,2],l:[[0,1],[1,2],[2,3],[3,4]],s:['Find five stars in a zigzag. From Maldives it usually looks like the letter M.','From the middle star, follow the dashed line for about three fists. It leads to the Pole Star.']}};
+  orion:{q:'Look for three bright stars in a short, straight row. This is Orion’s belt.',hi:[3,4,5],c:{0:'#ffc49b',7:'#c9dcff'},lb:[['Belt',[5],3],['Betelgeuse, reddish',[0],4],['Rigel, blue-white',[7],4]],z:'About 2 fists from top to bottom. The belt is only about a quarter of a fist long.',n:'Orion',a:'الجبار',f:'east and west',b:'December to April',m:3,k:[3],l:[[2,0],[2,1],[0,5],[1,3],[3,4],[4,5],[5,6],[3,7],[6,7]],s:['Find three bright stars close together in a short, straight row. This is Orion’s belt.']},
+  aquila:{q:'Look for Altair, a bright star with a fainter star close on each side.',hi:[1,0,2],lb:[['Altair',[0],3]],z:'The row of three is only about half a fist long. The rest of the eagle is fainter.',n:'Aquila, the eagle',a:'العقاب',f:'east and west',b:'July to November',m:0,k:[0],l:[[1,0],[0,2],[0,3],[3,4],[3,6],[2,5]],t:['Altair',0],s:['Find Altair, a bright star with a fainter star close on each side, like a short row of three.']},
+  cross:{q:'Look for four stars in a small cross, with two very bright stars beside it.',hi:[1,0],c:{1:'#ffc49b',4:'#ffe9c4'},lb:[['Top, reddish',[1],0],['Foot',[0],2],['Two pointers',[4,5],2]],z:'The cross is small, only about half a fist tall. The two pointers are brighter than most stars around them.',n:'Southern Cross',a:'الصليب الجنوبي',f:'south',b:'April to July',m:0,k:[0,1,2],l:[[1,0],[2,3]],s:['Find four stars in a small cross. Two very bright stars beside it point towards it. That is how you know it is the right cross.','Follow the long side from the top star through the foot star, and keep going down to the horizon.']},
+  canopus:{q:'Find Sirius, the brightest star. Canopus is the next brightest, further south.',hi:[0],c:{1:'#d6e4ff',0:'#fff6dd'},lb:[['Canopus',[0],1],['Sirius, the brightest',[1],'b'],['Orion’s belt',['b'],1]],z:'These are the two brightest stars in the night sky, about three and a half fists apart.',n:'Canopus',a:'سهيل',f:'south',b:'January to April',m:0,k:[0],l:[[1,0]],t:['Canopus',0,'Sirius',1],s:['Find Sirius, the brightest star in the night sky. Orion’s belt points towards it. Then look about three and a half fists further south for the next brightest star. This is Canopus, known to the Arabs as Suhail.']},
+  dipper:{q:'Look for seven stars shaped like a big spoon, with a bowl and a handle.',hi:[1,0],lb:[['Bowl',[0,1,2,3],'in'],['Handle',[5],2],['Pointer stars',[0,1],2]],z:'It is big, about two and a half fists from end to end.',n:'Big Dipper',a:'بنات نعش الكبرى',f:'north',b:'March to July',m:0,k:[0,1],l:[[0,1],[1,2],[2,3],[3,0],[3,4],[4,5],[5,6]],s:['Find seven stars shaped like a ladle: four make the bowl and three make the handle.','Take the two stars at the front of the bowl. Follow the line they make, out of the open top of the bowl, for about five times the gap between them. It leads to the Pole Star.']},
+  cass:{q:'Look for five stars in a zigzag, like the letter M or W.',hi:[2],lb:[['Middle star',[2],'arrow']],z:'A little wider than one fist. All five stars are easy to see in a dark sky.',n:'Cassiopeia',a:'ذات الكرسي',f:'north',b:'October to January',m:2,k:[1,2],l:[[0,1],[1,2],[2,3],[3,4]],s:['Find five stars in a zigzag. From Maldives it usually looks like the letter M.','From the middle star, follow the blue dots for about three fists. It leads to the Pole Star.']}};
 const RD=Math.PI/180,vec=([r,d])=>[Math.cos(d*RD)*Math.cos(r*RD),Math.cos(d*RD)*Math.sin(r*RD),Math.sin(d*RD)];
 for(const k in STR)STR[k]=STR[k].map(q=>({v:vec(q),m:q[2],d:q[1]}));const BV=BG.map(q=>({v:vec(q),m:q[2]}));
 // horizon directions as [north, east, up]
@@ -514,27 +515,27 @@ let pick='',GV=0,GS='',WN={k:''};
 const LAT=()=>PLACE?PLACE.lat:4.175,can=()=>Object.keys(GD).filter(g=>g==='orion'||Math.min(...GD[g].k.map(i=>90-Math.abs(LAT()-STR[g][i].d)))>=12);
 function nights(){
   const st=6e5,k=Math.floor(T/st);if(WN.k===k)return WN;
-  const w={k};for(const g in GD)w[g]={a:0,b:0,top:0,ta:-99};
+  const w={k};for(const g in GD)w[g]={a:0,b:0,top:0,ta:-99,full:0};
   for(let i=0;i<=144;i++){const t=T+i*st,R=rotAt(t),dark=sunAlt(t)<-10;
     for(const g in GD){const x=w[g],al=Math.min(...GD[g].k.map(q=>hz(R(STR[g][q].v)).alt)),h=hz(R(STR[g][GD[g].m].v)).alt;
       if(h>x.ta){x.ta=h;x.top=t}
-      if(dark&&al>=8){if(!x.a)x.a=t;if(!x.end)x.b=t}else if(x.a)x.end=1}}
+      if(dark&&al>=8){if(!x.a)x.a=t;if(!x.end){x.b=t;if(!x.full&&STR[g].every(q=>R(q.v)[2]>.07))x.full=t}}else if(x.a)x.end=1}}
   return WN=w;
 }
 function guide(){
   const w=nights(),dark=sunAlt(T)<-10,now=g=>w[g].a&&w[g].a-T<1,keys=can(),lat=LAT();if(!keys.includes(pick))pick='';
   const R0=rotAt(T),rank=g=>{if(!w[g].a)return 1e15;if(!now(g))return w[g].a;const al=hz(R0(STR[g][GD[g].m].v)).alt;return GD[g].f.includes('and')?(al<60?1:5):3};
   const order=[...keys].sort((a,b)=>rank(a)-rank(b));
-  const g=GS=pick||order[0],d=GD[g],x=w[g],up=now(g),t=x.a?(up?T:x.a+(Math.min(x.b-x.a,72e5))/2):x.top;GV=up||!x.a?0:t;
-  const R=rotAt(t),P=STR[g].map(q=>R(q.v)),main=hz(P[d.m]),pole=R(STR.pole[0].v),ch=hz(g==='canopus'?P[0]:mid(g==='cross'?P.slice(0,4):P)),west=main.az>180;
-  $('stn').textContent=dark?'Blue dashes show where to look.':'It is light outside now, so stars cannot be seen yet. '+(x.a?'The picture shows '+clock(t)+'.':'');
+  const g=GS=pick||order[0],d=GD[g],x=w[g],up=now(g),t=x.a?(up?T:Math.max(x.full,x.a+(Math.min(x.b-x.a,72e5))/2)):x.top;GV=up||!x.a?0:t;
+  const R=rotAt(t),P=STR[g].map(q=>R(q.v)),main=hz(P[d.m]),pole=R(STR.pole[0].v),seen=(g==='cross'?P.slice(0,4):P).filter(v=>v[2]>0),ch=hz(g==='canopus'?P[0]:mid(seen.length?seen:P)),west=main.az>180;
+  $('stn').textContent=(dark?'':'It is light outside now, so stars cannot be seen yet. ')+(x.a?`Facing ${dirOf(ch.az)}${up?' now':' at '+clock(t)}. The blue strip is the ground or sea.`:'This is how it looks in season. The blue strip is the ground or sea.');
   // the line that gives the direction
   let line=[],word='',aim=null;const low=pole[2]<=0;
   if(d.f==='north'){const from=P[d.m];for(let i=0;i<=20;i++)line.push(unit(from.map((q,j)=>q*(1-i/20)+pole[j]*i/20)));if(low){const i=line.findIndex(q=>q[2]<=0),h=hz(line[i]);line=[...line.slice(0,i),hv(h.az,0)];aim=h.az}else{line.push(hv(hz(pole).az,0));aim=0}word='North'}
   else if(g==='cross'){const a=P[1],b=P[0],o=unit(b.map((q,j)=>q-a[j]*dot(a,b)));const s0=Math.acos(dot(a,b))/RD,far=lat<-8?s0*4.5:90;for(let i=0;i<90;i++){const s=(s0+i)*RD,q=a.map((z,j)=>z*Math.cos(s)+o[j]*Math.sin(s));line.push(q);if(i>=far&&q[2]>0){aim=hz(q).az;line.push(hv(aim,0));break}if(q[2]<=0){const h=hz(q);line[line.length-1]=hv(h.az,0);aim=h.az;break}}word='South'}
   else if(d.f==='south'){for(let i=-24;i<=24;i++){const q=rotAt(x.top+i*9e5)(STR[g][d.m].v);if(q[2]>=0)line.push(q)}aim=180}
   else{const side=west?1:-1;for(let i=0;i<60;i++){const q=rotAt(t+side*i*9e5)(STR[g][d.m].v);line.push(q);if(q[2]<=0){const h=hz(q);line[line.length-1]=hv(h.az,0);aim=h.az;break}}word=west?'West':'East';if(g==='aquila')word='Nearly '+word.toLowerCase()}
-  view({P,d,g,line,word,pole,R,ch,t});
+  view({P,d,g,line,word,pole,R,ch,t});closeup({P,d,g,pole,R,ch,al:ch.alt});
   const face=Math.round(ch.az)%360,al=Math.round(ch.alt),fist=Math.max(1,Math.round(al/10));
   $('sh3').innerHTML=`${d.n} <span lang="ar">${d.a}</span>`;
   $('sf').textContent=!x.a?`Not visible tonight. The best evenings are ${d.b}.`:`${up?'Now':'At '+clock(t)}: ${al>=75?'almost straight overhead, slightly to the '+dirOf(ch.az):`look ${dirOf(ch.az)} (compass ${face}°), ${al}° up, about ${fist} fist${fist>1?'s':''}`}.`;
@@ -546,12 +547,12 @@ function guide(){
   if(g==='canopus'&&x.ta>5)st.push(`${lat>-35?'It rises in the south-east and sets in the south-west. ':''}At its highest, ${sunAlt(x.top)>-10?'':'around '+top+', '}it is due south, about ${Math.round(x.ta)}° up.`);
   if(d.f==='north')st.push(low?`The Pole Star is below your horizon, so the line stops where it meets the ground. That point is ${nerr<=6?'within '+Math.max(1,nerr)+'° of due north':'roughly north and misses by about '+nerr+'° at this time'}.`:`North is straight below the Pole Star. From ${pn()} it is ${hz(pole).alt<10?'only ':''}about ${Math.max(1,Math.round(hz(pole).alt))}° above the horizon${hz(pole).alt<10?', so haze often hides it, but the line still shows you north':''}.`);
   hands({g,d,x,up,t,al,face,fist,ch,word,aim,low,top,nerr,err,fs,side,west});
-  $('so').innerHTML=st.map(q=>`<li>${q}</li>`).join('');
+  $('sq').textContent=d.q;$('so').innerHTML=st.map(q=>`<li>${q}</li>`).join('');
   $('sx').textContent=(d.f.includes('and')&&x.a&&main.alt>60?'It is high up at this time, so the direction is harder to judge. It is easier when it is lower. ':'')+(x.a?`Clear of the horizon haze in a dark sky ${up?'until '+clock(x.b):'from '+clock(x.a)+' to '+clock(x.b)}. `:'')+(x.a?`Best evenings: ${d.b}.`:'The picture shows how it looks in season.')+(d.f==='north'&&!low?' Scholars called the Pole Star al-Judayy and used it to find the qiblah.':'');
   $('sgo').hidden=!GV;$('sgo').textContent='Go to '+clock(t);
   $('hw').textContent=live?'Now':'Back to now';
-  $('sgn').textContent=(['','One guide that works','Two guides that work','Three guides that work','Four guides that work','Five guides that work','Six guides that work'][keys.length])+' well from '+pn()+'.';
-  $('sl').innerHTML=order.map(q=>{const z=w[q],h=hz(R0(STR[q][GD[q].m].v));return `<button data-k="${q}" aria-pressed="${q===g}"><b>${GD[q].n}</b><span lang="ar">${GD[q].a}</span><small>Shows ${GD[q].f}. ${!z.a?'Not visible tonight':now(q)?'Up now, '+(h.alt>75?'overhead':'in the '+dirOf(h.az)):'From '+clock(z.a)}.</small></button>`}).join('');
+  $('sgn').textContent=(['','One guide that works','Two guides that work','Three guides that work','Four guides that work','Five guides that work','Six guides that work'][keys.length])+' well from '+pn()+'. Tap one to see it.';
+  $('sl').innerHTML=order.map(q=>{const z=w[q],h=hz(R0(STR[q][GD[q].m].v));return `<button data-k="${q}" aria-pressed="${q===g}">${shape(q)}<b>${GD[q].n.split(',')[0]}</b><small>${!z.a?'Not tonight':now(q)?'Now, '+(h.alt>75?'overhead':dirOf(h.az)):'From '+clock(z.a)}</small></button>`}).join('');
   SMAP={R,t,g,up,ch,n:d.n.split(',')[0],vis:!!x.a};starmap();
 }
 let SMAP=null;
@@ -591,43 +592,89 @@ function hands({g,d,x,up,t,al,face,fist,ch,word,aim,low,top,nerr,err,fs,side,wes
   if(g==='canopus'||g==='cass'){const c=g==='canopus',n=3,w=c?29:33,x0=c?24:25;let o=stard(12,62)+stard(138,62);
     for(let i=0;i<n;i++)o+=fistd(x0+w*i+w/2,62,w/33,90);if(c)o+=`<g clip-path="inset(0)"><svg x="${x0+w*3}" y="40" width="${w/2+2}" height="44" viewBox="${x0+w*3} 40 ${w/2+2} 44">${fistd(x0+w*3.5,62,w/33,90)}</svg></g>`;
     o+=ft(4,98,c?'Sirius':'Middle star','var(--ink)','start',12)+ft(146,98,c?'Canopus':'Pole Star','var(--hot)','end',12);
-    E.push(hrow(o,'Measure between stars',c?'Turn your fist sideways so your knuckles point from Sirius to Canopus. Move along three and a half fists.':'Turn your fist sideways so your knuckles point along the dashed line. Move along three fists.'))}
+    E.push(hrow(o,'Measure between stars',c?'Turn your fist sideways so your knuckles point from Sirius to Canopus. Move along three and a half fists.':'Turn your fist sideways so your knuckles point along the blue dots. Move along three fists.'))}
   const way=d.f==='north'?'north':d.f==='south'?'south':west?'west':'east',i=['north','east','south','west'].indexOf(way),W4=['North','East','South','West'],about=d.f==='north'&&low&&nerr>6||g==='cross'&&err>6?'roughly ':'';
   const noTop=g==='canopus'&&sunAlt(x.top)>-10;
   if(noTop)E.push(hrow(backman(cap(wh)),'Roughly south',`Canopus points exactly south only at its highest, and that is in daylight at the moment. ${up?'Now':'At '+clock(t)} it is in the ${wh}, so use another guide for an exact direction.`));
   else if(aim!=null){
-    const how=g==='canopus'?`Around ${top}, when Canopus is highest, point at it. Lower your arm straight down to the horizon.`:g==='aquila'?`Point at Altair and lower your arm along the dashed line to the horizon. Then move ${fs} fist${fs>1?'s':''} to the ${side>0?'right':'left'}.`:d.f==='north'&&!low?'Point at the Pole Star, at the end of the dashed line. Lower your arm straight down to the horizon.':`Point at ${g==='orion'?'the belt':'the stars'} and lower your arm along the dashed line to the horizon.`;
+    const how=g==='canopus'?`Around ${top}, when Canopus is highest, point at it. Lower your arm straight down to the horizon.`:g==='aquila'?`Point at Altair and lower your arm along the blue dots to the horizon. Then move ${fs} fist${fs>1?'s':''} to the ${side>0?'right':'left'}.`:d.f==='north'&&!low?'Point at the Pole Star, at the end of the blue dots. Lower your arm straight down to the horizon.':`Point at ${g==='orion'?'the belt':'the stars'} and lower your arm along the blue dots to the horizon.`;
     const la=d.f==='north'&&!low?24:al;
     E.push(hrow(lower(la),'Lower your arm',`${how} That is ${about}<b style="display:inline">${way}</b>.`,la<29),
       hrow(backman(W4[i],W4[(i+3)%4],W4[(i+1)%4],true),'Find the other directions',`Face ${way} and hold your arms out. Your right hand points ${W4[(i+1)%4].toLowerCase()} and your left hand points ${W4[(i+3)%4].toLowerCase()}. Behind you is ${W4[(i+2)%4].toLowerCase()}.`))}
   $('se').innerHTML=E.join('');
 }
+// flat picture of the sky around one direction, with straight up at the top
+const lens=(az,al)=>{const F=hv(az,al),E=[-Math.sin(az*RD),Math.cos(az*RD),0],U=[-Math.sin(al*RD)*Math.cos(az*RD),-Math.sin(al*RD)*Math.sin(az*RD),Math.cos(al*RD)];
+  return{front:v=>dot(v,F)>-.5,pj:v=>{const k=2/(1+Math.max(-.6,dot(v,F)));return[k*dot(v,E),-k*dot(v,U)]}}};
+const star=(x,y,m,c='#ffffff',k=1)=>{const q=Math.max(2,4.8-m*.9)*k;return `<circle cx="${x}" cy="${y}" r="${(q*2.3).toFixed(1)}" fill="${c}" opacity=".22"/><circle cx="${x}" cy="${y}" r="${q.toFixed(1)}" fill="${c}"/>`};
+const label=(x,y,t,a='middle',z=15,c='var(--ink)')=>`<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" text-anchor="${a}" font-size="${z}" font-weight="600" fill="${c}" stroke="#000000" stroke-width="5" paint-order="stroke" stroke-linejoin="round">${t}</text>`;
+const field=(R,at,front,W,H,own)=>BV.map(b=>{const v=R(b.v);if(v[2]<0||!front(v)||own.some(q=>dot(q,v)>.99995))return '';const a=at(v);return a[0]>-5&&a[0]<W+5&&a[1]>-5&&a[1]<H+5?`<circle cx="${a[0]}" cy="${a[1]}" r="${Math.max(1,2.6-b.m*.5).toFixed(1)}" fill="#7486ad"/>`:''}).join('');
+const ground=(at,front,az,W,H,o=1)=>{const h=[];for(let i=-110;i<=110;i+=5){const v=hv(az+i,0);if(front(v))h.push(at(v))}return `<path d="M${h.join('L')}L${W+900} ${H+900}L-900 ${H+900}Z" fill="#111a30" opacity="${o}"/><path d="M${h.join('L')}" fill="none" stroke="#3a4d7c" stroke-width="2"/>`};
+const glow=(d,ps)=>`<path d="M${d.hi.map(i=>ps[i]).join('L')}${d.hi.length<2?'h.01':''}" fill="none" stroke="var(--hot)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" opacity=".38"/>`;
+const ICON={},shape=g=>ICON[g]??=(()=>{const d=GD[g],c=unit(mid(STR[g].slice(0,g==='cross'?4:undefined).map(q=>q.v))),r=Math.atan2(c[1],c[0]),e=[-Math.sin(r),Math.cos(r),0],n=[c[1]*e[2]-c[2]*e[1],c[2]*e[0]-c[0]*e[2],c[0]*e[1]-c[1]*e[0]];
+  const p=STR[g].slice(0,g==='cross'?4:undefined).map(q=>[-dot(q.v,e),-dot(q.v,n)]),X=p.map(q=>q[0]),Y=p.map(q=>q[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y),k=30/Math.max(x1-x0,y1-y0),f=p.map(q=>[(21+k*(q[0]-(x0+x1)/2)).toFixed(1),(21+k*(q[1]-(y0+y1)/2)).toFixed(1)]);
+  return `<svg viewBox="0 0 42 42" aria-hidden="true"><path d="${d.l.map(([a,b])=>`M${f[a]}L${f[b]}`).join('')}" stroke="#8fa3cf" stroke-width="1.200" fill="none"/>${f.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="${d.hi.includes(i)?2.6:1.8}" fill="${d.hi.includes(i)?'var(--hot)':'var(--ink)'}"/>`).join('')}</svg>`})();
+// the shape on its own, large, with the stars that matter named
+function closeup({P,d,g,pole,R,ch,al}){
+  const W=360,H=300,{pj,front}=lens(ch.az,ch.alt),belt=g==='canopus'?[3,4,5].map(i=>R(STR.orion[i].v)):[],all=[...P,...belt],q=all.map(pj);
+  // arrow to the Pole Star or to the south
+  let ar=null;if(d.f==='north'||g==='cross'){const a=pj(P[d.m]),b=d.f==='north'?pj(unit(P[d.m].map((v,j)=>v*.9+pole[j]*.1))):[2*a[0]-pj(P[1])[0],2*a[1]-pj(P[1])[1]],l=Math.hypot(b[0]-a[0],b[1]-a[1]);ar={a,u:[(b[0]-a[0])/l,(b[1]-a[1])/l]}}
+  const X=q.map(a=>a[0]),Y=q.map(a=>a[1]),len=ar?.3*Math.max(Math.max(...X)-Math.min(...X),Math.max(...Y)-Math.min(...Y)):0;
+  if(ar){X.push(ar.a[0]+ar.u[0]*len);Y.push(ar.a[1]+ar.u[1]*len)}
+  const x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y),k=Math.min((W-110)/(x1-x0),(H-118)/(y1-y0)),cx=W/2-k*(x0+x1)/2,cy=(H-22)/2-k*(y0+y1)/2;
+  const sc=a=>[+(cx+k*a[0]).toFixed(1),+(cy+k*a[1]).toFixed(1)],at=v=>sc(pj(v)),ps=P.map(at),bs=belt.map(at),box=[];
+  let o='<rect width="360" height="300" fill="#000000"/>'+field(R,at,front,W,H,all);
+  if(all.some(v=>v[2]<0))o+=ground(at,front,ch.az,W,H);
+  if(g==='dipper')o+=`<path d="M${[0,1,2,3].map(i=>ps[i]).join('L')}Z" fill="#1d3566" opacity=".55"/>`;
+  o+=glow(d,ps)+`<path d="${d.l.map(([a,b])=>`M${ps[a]}L${ps[b]}`).join('')}" stroke="#a7b2ca" stroke-width="2" fill="none" ${g==='canopus'?'stroke-dasharray="3 6"':''}/>`;
+  P.forEach((v,i)=>o+=`<g ${v[2]<0?'opacity=".5"':''}>${star(...ps[i],STR[g][i].m,d.c?.[i],1.35)}</g>`);bs.forEach(a=>o+=star(...a,1.7,undefined,.9));
+  const taken=(b)=>box.some(c=>b[0]<c[2]&&b[2]>c[0]&&b[1]<c[3]&&b[3]>c[1]),dots=[...ps,...bs,...d.hi.slice(1).map((h,i)=>[(ps[h][0]+ps[d.hi[i]][0])/2,(ps[h][1]+ps[d.hi[i]][1])/2])].map(a=>[a[0]-7,a[1]-7,a[0]+7,a[1]+7]);
+  const put=(t,x,y,ux,uy,c)=>{const w=t.length*4.3+4;let best=null,bs=1e9;for(let turn=0;turn<12;turn++){const th=(turn%2?-1:1)*Math.ceil(turn/2)*30*RD,vx=ux*Math.cos(th)-uy*Math.sin(th),vy=ux*Math.sin(th)+uy*Math.cos(th);
+      for(let d=14;d<=84;d+=10){const tx=Math.max(w+6,Math.min(W-w-6,x+vx*(d+w*Math.abs(vx)))),ty=Math.max(18,Math.min(H-36,y+vy*(d+6)+5)),b=[tx-w,ty-14,tx+w,ty+5],hit=dots.filter(c=>b[0]<c[2]&&b[2]>c[0]&&b[1]<c[3]&&b[3]>c[1]).length,sco=(taken(b)?50:0)+hit*20+turn+d/5;if(sco<bs){bs=sco;best=[tx,ty,b]}}}
+    box.push(best[2]);o+=label(best[0],best[1],t,'middle',15,c)};
+  if(ar){const [x,y]=sc(ar.a),[ux,uy]=ar.u,L=k*len,ex=x+ux*L,ey=y+uy*L,an=Math.atan2(uy,ux)/RD;o+=`<path d="M${x+ux*16} ${y+uy*16}L${ex-ux*8} ${ey-uy*8}" stroke="var(--hot)" stroke-width="3" stroke-dasharray="1 8" stroke-linecap="round"/><path d="M0 0L-13-8V8Z" fill="var(--hot)" transform="translate(${ex} ${ey}) rotate(${an})"/>`;
+    dots.push([ex-8,ey-8,ex+8,ey+8],[x+ux*L*.5-8,y+uy*L*.5-8,x+ux*L*.5+8,y+uy*L*.5+8]);put(d.f==='north'?'To the Pole Star':'To the south',ex,ey,ux,uy,'var(--hot)')}
+  for(const [t,ix,from] of d.lb){const pt=i=>i==='b'?bs[1]:ps[i],m=ix.map(pt).reduce((a,b)=>[a[0]+b[0]/ix.length,a[1]+b[1]/ix.length],[0,0]);
+    if(from==='in'){const w=t.length*4.3;box.push([m[0]-w-3,m[1]-16,m[0]+w+3,m[1]+12]);o+=label(m[0],m[1]+5,t,'middle',14,'#c9d8ff');continue}
+    const f=from==='arrow'?[m[0]+ar.u[0],m[1]+ar.u[1]]:pt(from),l=Math.hypot(m[0]-f[0],m[1]-f[1])||1;put(t,m[0],m[1],(m[0]-f[0])/l,(m[1]-f[1])/l)}
+  const bar=Math.min(k*.1747,W-120);o+=`<path d="M16 ${H-20}v8h${bar.toFixed(1)}v-8" fill="none" stroke="var(--soft)" stroke-width="2"/>`+(k*.1747<=W-120?`<text x="${(24+bar).toFixed(1)}" y="${H-10}" font-size="13" fill="var(--soft)">${bar<170?'1 fist at arm’s length':'1 fist'}</text>`:'');
+  $('cu').innerHTML=o;
+  $('cc').textContent=d.z+(all.some(v=>v[2]<0)?' The faded stars are still below the horizon.':'')+(al>=70?' It is high overhead, so it may look turned round, depending on which way you face.':'');
+}
 // what you see facing the stars, with the horizon at the bottom
 function view({P,d,g,line,word,pole,R,ch,t}){
-  const W=360,H=330,north=d.f==='north',end=line.length?hz(line[line.length-1]):null;
+  const W=360,H=300,G=42,north=d.f==='north',end=line.length?hz(line[line.length-1]):null;
   let az0=ch.az,al0=ch.alt/2;if(word&&end)az0=mod(end.az+offS(ch.az-end.az)*(ch.alt>70?0:.5),360);
-  const F=hv(az0,al0),E=[-Math.sin(az0*RD),Math.cos(az0*RD),0],U=[-Math.sin(al0*RD)*Math.cos(az0*RD),-Math.sin(al0*RD)*Math.sin(az0*RD),Math.cos(al0*RD)];
-  const pj=v=>{const k=2/(1+Math.max(-.6,dot(v,F)));return[k*dot(v,E),-k*dot(v,U)]};
-  const must=[...P.slice(0,g==='cross'?6:undefined),hv(ch.az,0)].filter(v=>v[2]>-.05);if(word)must.push(...line);if(north)must.push(pole);
+  const {pj,front}=lens(az0,al0),must=[...P.slice(0,g==='cross'?6:undefined),hv(ch.az,0)].filter(v=>v[2]>-.05);if(word)must.push(...line);if(north)must.push(pole);const peak=g==='canopus'&&line.length?line.reduce((a,b)=>b[2]>a[2]?b:a):null,pz=peak&&hz(peak).az,foot=peak&&hv(pz>90&&pz<270?180:0,0);if(peak)must.push(peak,foot);
   const q=must.map(pj),x0=Math.min(...q.map(a=>a[0])),x1=Math.max(...q.map(a=>a[0])),y0=Math.min(...q.map(a=>a[1])),y1=Math.max(...q.map(a=>a[1]));
-  const k=Math.min((W-84)/(x1-x0||.01),(H-84)/(y1-y0||.01),420),cx=W/2-k*(x0+x1)/2,cy=(H-22)/2-k*(y0+y1)/2;
-  const at=v=>{const a=pj(v);return[+(cx+k*a[0]).toFixed(1),+(cy+k*a[1]).toFixed(1)]},inn=([x,y])=>x>-20&&x<W+20&&y>-20&&y<H+20,front=v=>dot(v,F)>-.5;
-  const pal='#a7b2ca',txt=(x,y,s,o='')=>`<text x="${Math.max(6,Math.min(W-6,x))}" y="${y}" fill="var(--ink)" stroke="#000000" stroke-width="4" paint-order="stroke" stroke-linejoin="round" ${o}>${s}</text>`;
-  const rr=m=>Math.max(1.6,4.6-m*.95).toFixed(1);let o='<rect width="360" height="330" fill="#000000"/>';
-  for(const b of BV){const v=R(b.v);if(v[2]<0||!front(v))continue;const a=at(v);if(inn(a))o+=`<circle cx="${a[0]}" cy="${a[1]}" r="${(rr(b.m)*.62).toFixed(1)}" fill="#94a5c9"/>`}
-  const ps=P.map(at);o+=`<path d="${d.l.map(([a,b])=>`M${ps[a]}L${ps[b]}`).join('')}" stroke="${pal}" stroke-width="2" fill="none" ${g==='canopus'?'stroke-dasharray="3 6"':''}/>`;
+  const pr=north&&pj(pole)[0]>pj(P[d.m])[0],mL=north&&!pr?92:46,mR=north&&pr?92:46,k=Math.min((W-mL-mR)/(x1-x0||.01),(H-G-44)/(y1-y0||.01),420),cx=mL+(W-mL-mR-k*(x1-x0))/2-k*x0,cy=H-G-k*y1;
+  const at=v=>{const a=pj(v);return[+(cx+k*a[0]).toFixed(1),+(cy+k*a[1]).toFixed(1)]},ps=P.map(at);
+  const lines=f=>d.l.filter(f).map(([a,b])=>`M${ps[a]}L${ps[b]}`).join(''),da=g==='canopus'?'stroke-dasharray="3 6"':'',low=([a,b])=>P[a][2]<0||P[b][2]<0;
+  let o='<rect width="360" height="300" fill="#000000"/>'+field(R,at,front,W,H,P)+glow(d,ps)+`<path d="${lines(()=>true)}" stroke="#a7b2ca" stroke-width="2" fill="none" ${da}/>`;
   if(line.length)o+=`<path d="M${line.filter(front).map(at).join('L')}" fill="none" stroke="var(--hot)" stroke-width="3" stroke-dasharray="1 8" stroke-linecap="round"/>`;
-  P.forEach((v,i)=>{if(v[2]>-.02)o+=`<circle cx="${ps[i][0]}" cy="${ps[i][1]}" r="${rr(STR[g][i].m)}" fill="var(--ink)"/>`});
-  const mo=look(t);if(mo.alt>0){const v=hv(mo.az,mo.alt),a=at(v);if(front(v)&&a[0]>14&&a[0]<W-14&&a[1]>14&&a[1]<H-30)o+=`<g transform="translate(${a})">${mini(ph(t),11)}</g>`+txt(a[0],a[1]+27,'Moon','font-size="14" text-anchor="middle"')}
-  // ground
-  const ho=[];for(let i=-110;i<=110;i+=5){const v=hv(az0+i,0);if(front(v))ho.push(at(v))}
-  o+=`<path d="M${ho.join('L')}L${W+900} ${H+900}L-900 ${H+900}Z" fill="#111a30"/>`;
-  for(let i=0;i<8;i++){const v=hv(i*45,0);if(!front(v))continue;const [x,y]=at(v);if(x<0||x>W)continue;const big=i%2===0,n=DIR[i][0].toUpperCase()+DIR[i].slice(1),half=n.length*4.2,tx=Math.max(half+6,Math.min(W-half-6,x));o+=`<path d="M${x} ${y-6}v12" stroke="var(--ink)" stroke-width="2"/><text x="${tx}" y="${y+24}" text-anchor="middle" font-size="${big?17:14}" font-weight="${big?600:400}" fill="var(--ink)">${n}</text>`}
+  if(peak)o+=`<path d="M${at(peak)}L${at(foot)}" stroke="var(--hot)" stroke-width="3" stroke-dasharray="1 8" stroke-linecap="round"/>`;
+  P.forEach((v,i)=>{if(v[2]>=0)o+=star(...ps[i],STR[g][i].m,d.c?.[i])});
+  const mo=look(t);if(mo.alt>0){const v=hv(mo.az,mo.alt),a=at(v);if(front(v)&&a[0]>14&&a[0]<W-14&&a[1]>14&&a[1]<H-G-14)o+=`<g transform="translate(${a})">${mini(ph(t),11)}</g>`+label(a[0],a[1]+27,'Moon','middle',13)}
+  o+=ground(at,front,az0,W,H)+`<g opacity=".4"><path d="${lines(low)}" stroke="#a7b2ca" stroke-width="2" fill="none" ${da}/>${P.map((v,i)=>v[2]<0?star(...ps[i],STR[g][i].m):'').join('')}</g>`;
+  for(let i=0;i<8;i++){const v=hv(i*45,0);if(!front(v))continue;const [x,y]=at(v);if(x<0||x>W)continue;const big=i%2===0,n=cap(DIR[i]),half=n.length*4.6,tx=Math.max(half+6,Math.min(W-half-6,x)),hit=word&&end&&Math.abs(offS(end.az-i*45))<4||peak&&Math.abs(dot(v,foot))>.999&&dot(v,foot)>0;
+    o+=(hit?'':`<path d="M${x} ${y-5}v10" stroke="var(--ink)" stroke-width="2"/>`)+`<text x="${tx}" y="${y+25}" text-anchor="middle" font-size="${big?17:14}" font-weight="${big?600:400}" fill="${hit?'var(--hot)':'var(--ink)'}" stroke="#111a30" stroke-width="5" paint-order="stroke">${n}</text>`}
   if(word&&end){const [x,y]=at(hv(end.az,0));o+=`<path d="M${x} ${y+1}l-9-15h18z" fill="var(--hot)"/>`}
-  const near=(p,s)=>{const R1=p[0]>W-s.length*9-20;return txt(p[0]+(R1?-11:11),p[1]+5,s,`font-size="15" text-anchor="${R1?'end':'start'}"`)};
-  if(north&&pole[2]>0){const a=at(pole);o+=`<circle cx="${a[0]}" cy="${a[1]}" r="4" fill="var(--hot)"/>`+near(a,'Pole Star')}
-  if(d.t)for(let i=0;i<d.t.length;i+=2)if(P[d.t[i+1]][2]>0)o+=near(ps[d.t[i+1]],d.t[i]);
-  if(g==='orion')o+=near([Math.max(ps[3][0],ps[5][0])+4,Math.max(ps[3][1],ps[5][1])+24],'Belt');
+  if(peak){const [x,y]=at(foot);o+=`<path d="M${x} ${y+1}l-9-15h18z" fill="var(--hot)"/>`}
+  if(north&&pole[2]>0){const a=at(pole);o+=star(...a,1.5,'#9dbfff')+label(a[0]+(pr?12:-12),a[1]+5,'Pole Star',pr?'start':'end')}
+  let tag=null;const up=P.map((v,i)=>v[2]>=0&&(g!=='cross'||i<4)?ps[i]:0).filter(Boolean);
+  if(g==='canopus')[['Canopus',0],['Sirius',1]].forEach(([n,i])=>{if(P[i][2]>0){const R1=ps[i][0]>W-90;o+=label(ps[i][0]+(R1?-13:13),ps[i][1]+5,n,R1?'end':'start')}});
+  else if(up.length){const n=d.n.split(',')[0],w=n.length*4.6+6,x=(Math.min(...up.map(a=>a[0]))+Math.max(...up.map(a=>a[0])))/2,y=Math.min(...up.map(a=>a[1]))-16;const lx=Math.max(w+30,Math.min(W-w,x)),ly=Math.max(22,y);tag=[lx-w-10,ly-5];o+=label(lx,ly,n)}
+  // numbers on the picture, explained underneath
+  const num=(x,y,n)=>`<g transform="translate(${Math.max(14,Math.min(W-14,x)).toFixed(1)} ${Math.max(14,Math.min(H-56,y)).toFixed(1)})"><circle r="12" fill="var(--hot)" stroke="#000000" stroke-width="3"/><text y="5" text-anchor="middle" font-size="14" font-weight="600" fill="#04102b">${n}</text></g>`;
+  const nm=(g==='dipper'||g==='cross'?'the ':'')+d.n.split(',')[0],way=word.toLowerCase().replace('nearly ',''),hv0=up.length?[Math.max(...up.map(a=>a[0])),(Math.min(...up.map(a=>a[1]))+Math.max(...up.map(a=>a[1])))/2]:[W/2,H/2],L0=Math.min(...(up.length?up:[[W/2]]).map(a=>a[0]));
+  const ln=line.filter(front).map(at),md=ln.length?ln[Math.floor(ln.length*(north?.45:.55))]:null,ex=word&&end?at(hv(end.az,0))[0]:null;
+  const right=md?md[0]<(hv0[0]+L0)/2:true;
+  const st=g==='canopus'?[`<b>Find ${nm}.</b> It follows the curved dots across the sky.`,'<b>See where the curve is highest.</b>',`<b>Go straight down</b> from there. That is <b>${foot&&foot[0]>0?'north':'south'}</b>.`]
+    :[`<b>Find ${nm}</b> in the sky.`,north?(pole[2]>0?'<b>Follow the blue dots</b> to the Pole Star.':'<b>Follow the blue dots</b> down to the horizon.'):'<b>Follow the blue dots</b> down to the horizon.',north&&pole[2]>0?'<b>Go straight down</b> from the Pole Star. That is <b>north</b>.':g==='aquila'?`<b>The blue arrow</b> is nearly ${way}.`:`<b>The blue arrow</b> shows ${way}.`];
+  if(g==='canopus'&&P[0][2]>0)o+=num(ps[0][0]+(ps[0][0]>W-90?24:-24),ps[0][1]+6,1);else if(tag)o+=num(tag[0],tag[1],1);
+  if(peak){const a=at(peak),b=at(foot);o+=num(a[0],a[1]-24,2)+num(b[0]+26,H-G-14,3)}
+  else{if(md)o+=num(md[0]+(north?0:right?-18:18),md[1]-(north?18:0),2);if(ex!=null)o+=num(ex+(north?(pr?-26:26):ex-md[0]>0?26:-26),H-G-12,3)}
+  $('fs').innerHTML=st.map(q=>`<li><span>${q}</span></li>`).join('');
   $('fv').innerHTML=o;
 }
 function starmap(){
@@ -688,7 +735,7 @@ const room=()=>{
   fit('when',['Now, Wed, 30 Dec 2026, 10:00 pm']);
   fit('sw',['Almost straight overhead, 88° up, slightly to the north-west.','Partway up in the north-west, 44° above the horizon.','Not in the sky. It rises at 10:00 pm in the north-east.']);
   fit('sh',['A fist held at arm’s length covers about 10° of sky, so look 7 fists up from the horizon. It is still climbing.','The dotted line shows the path it will take.']);
-  fit('stn',['Blue dashes show where to look.','It is light outside now, so stars cannot be seen yet. The picture shows 10:00 pm.']);
+  fit('stn',[(sunAlt(T)<-10?'':'It is light outside now, so stars cannot be seen yet. ')+'Facing north-west at 10:00 pm. The blue strip is the ground or sea.']);
 };
 // If anything above a button still changes height, scroll by the same amount so the button stays under the finger
 let held=null;
@@ -764,7 +811,7 @@ function start(d){
   $('grid').onclick=e=>{const g=e.target.closest('button');if(g)go(+g.dataset.t)};
   $('tl').onclick=$('cl').onclick=()=>$('live').onclick();
   $('tb').onclick=e=>{const g=e.target.closest('i');if(g)go(+g.dataset.t)};
-  $('sl').onclick=e=>{const g=e.target.closest('button');if(g){pick=g.dataset.k;guide();$('stars').scrollIntoView()}};
+  $('sl').onclick=e=>{const g=e.target.closest('button');if(g){pick=g.dataset.k;guide();$('sl').scrollIntoView()}};
   $('sgo').onclick=()=>GV&&go(GV);$('scb').onclick=()=>$('cb').onclick();
   const hour=n=>{pick=GS;go((GV||T)+n*36e5)};$('hp').onclick=()=>hour(-1);$('hn').onclick=()=>hour(1);$('hw').onclick=()=>$('live').onclick();
   $('dl2').onclick=e=>{const g=e.target.closest('button');if(g){go(+g.dataset.t);scrollTo(0,0)}};
