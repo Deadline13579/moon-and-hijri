@@ -83,6 +83,7 @@ input[type=date]{height:44px;border:0;border-radius:22px;background:var(--mid);p
 
 <style>
 #sky{background:var(--deep)}#sky .in{display:grid;gap:18px 40px;align-items:center}
+.cmp{background:var(--mid);border-radius:14px;padding:16px;margin-top:14px;text-align:center;max-width:440px}.cmp svg{display:block;width:min(250px,100%);margin:10px auto 0}.cmp .ct{font-size:17px;font-weight:600}.cmp button{min-width:210px}.cmp p.soft{min-height:3em}
 #dome{width:100%;max-width:400px;margin:auto;display:block}
 #slot-sky #tc{margin:16px 0 20px}#sw{font-size:20px;line-height:1.35;font-weight:600}#sh{margin-top:8px}
 #cn{margin-top:14px;font-size:17px}#cn b{font-size:26px;font-weight:600;color:var(--hot)}#cb{margin-top:12px;background:var(--hot);color:#04102b;font-weight:600}#cs{font-size:15px;margin-top:8px}
@@ -93,8 +94,8 @@ input[type=date]{height:44px;border:0;border-radius:22px;background:var(--mid);p
 <section class="band" id="sky" data-tab="sky" hidden><div class="in">
 <svg id="dome" viewBox="-200 -200 400 400" role="img" aria-label="Map of the sky above you with the moon's position"></svg>
 <div><h2>The moon over <span class="pn">Malé</span></h2><p id="sw"></p><p id="sh" class="soft"></p><div id="slot-sky"></div><p id="cn"></p>
-<button id="cb" hidden>Start live compass</button><p id="cs" class="soft"></p><dl id="rs"></dl>
-<p class="soft" style="margin-top:16px;font-size:15px">Open your phone’s Compass app, hold the phone flat and turn until it shows the number above. A few degrees either way is fine. The edge of the circle is the horizon and the middle is straight above you.<span id="tnn"></span></p></div>
+<div class="cmp"><p class="ct" id="ct"></p><svg id="cd" viewBox="-118 -124 236 232" aria-hidden="true"></svg><button id="cb" hidden>Start live compass</button><p id="cs" class="soft"></p></div><dl id="rs"></dl>
+<p class="soft" style="margin-top:16px;font-size:15px">If the live compass does not work, open your phone’s Compass app, hold the phone flat and turn until it shows the number above. A few degrees either way is fine. Keep away from metal and magnetic phone cases. The edge of the circle is the horizon and the middle is straight above you.<span id="tnn"></span></p></div>
 </div></section>
 
 <style>
@@ -192,8 +193,9 @@ blockquote{margin:16px 0 0;padding:16px;background:var(--mid);border-radius:12px
 <section class="band" id="stars" data-tab="stars" hidden><div class="in">
 <div><h2>Find directions by the stars</h2><p id="stn" class="soft" aria-live="polite"></p>
 <svg id="fv" viewBox="0 0 360 330" role="img" aria-label="The chosen stars above the horizon, with a dashed line to the direction they show"></svg>
-<div class="row" style="margin-top:14px"><button id="hp">− 1 hour</button><button id="hw">Now</button><button id="hn">+ 1 hour</button></div><h3 id="sh3"></h3><p id="sf"></p><div id="sk"></div><h4>What to look for</h4><ol id="so"></ol><div id="se"></div><p id="sx" class="soft"></p><button id="sgo"></button>
-<button id="scb" hidden>Start live compass</button><p id="scs" class="soft"></p></div>
+<div class="row" style="margin-top:14px"><button id="hp">− 1 hour</button><button id="hw">Now</button><button id="hn">+ 1 hour</button></div><h3 id="sh3"></h3><p id="sf"></p>
+<div class="cmp"><p class="ct" id="sct"></p><svg id="scd" viewBox="-118 -124 236 232" aria-hidden="true"></svg><button id="scb" hidden>Start live compass</button><p id="scs" class="soft"></p></div><div id="sk"></div><h4>What to look for</h4><ol id="so"></ol><div id="se"></div><p id="sx" class="soft"></p><button id="sgo"></button>
+</div>
 <div><h2>Choose your stars</h2><p class="soft" id="sgn"></p><div id="sl"></div></div>
 <div><h2>The whole sky</h2><p class="soft" id="smt"></p><svg id="sm" viewBox="-200 -200 400 400" role="img" aria-label="Map of the guide stars above you"></svg>
 <p class="soft" style="font-size:15px">The edge of the circle is the horizon and the middle is straight above you. The directions match the ground around you, so the star shapes look flipped here. The picture above shows them as you will see them.</p><div id="slot-stars"></div></div>
@@ -462,6 +464,15 @@ $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.to,
 const DIR=['north','north-east','east','south-east','south','south-west','west','north-west'];
 const look=t=>{const e=A.Equator('Moon',new Date(t),OBS,true,true),h=A.Horizon(new Date(t),OBS,e.ra,e.dec,'normal');return{alt:h.altitude,az:h.azimuth}};
 const spot=(h,r=150)=>{const k=r*(90-h.alt)/90,a=(h.az-(HEAD??0))*Math.PI/180;return[(k*Math.sin(a)).toFixed(1),(-k*Math.cos(a)).toFixed(1)]};
+// The compass: the ring turns with the phone, the white pointer is the top of the phone and the blue mark is the way to go.
+const ROSE=(()=>{let o='<circle r="92" fill="#000000" stroke="#3a4d7c" stroke-width="2"/>';
+  for(let i=0;i<360;i+=10)o+=`<path d="M0-90V${i%90?i%30?-84:-79:-76}" stroke="${i%90?'#5a6d9c':'var(--ink)'}" stroke-width="${i%30?1:2}" transform="rotate(${i})"/>`;
+  ['N','E','S','W'].forEach((q,i)=>o+=`<text class="nw" x="${[0,62,0,-62][i]}" y="${[-62,0,62,0][i]}" text-anchor="middle" dominant-baseline="central" font-size="${i?17:21}" font-weight="600" fill="${i?'var(--soft)':'var(--ink)'}">${q}</text>`);
+  return `<g>${o}<g><circle cy="-92" r="13" fill="var(--hot)"/><path d="M0-100L6-87H-6Z" fill="#04102b"/></g></g><path d="M0-107L-9-122H9Z" fill="var(--ink)"/><text y="-17" text-anchor="middle" font-size="13" fill="var(--soft)"></text><text y="10" text-anchor="middle" font-size="27" font-weight="600" fill="var(--ink)"></text><text y="28" text-anchor="middle" font-size="13" fill="var(--soft)"></text>`})();
+const dial=(id,az)=>{const e=$(id);if(!e.firstChild)e.innerHTML=ROSE;const [rose,tip,a,b,c]=e.children,mark=rose.lastChild,v=HEAD??az;
+  rose.setAttribute('transform',`rotate(${(-(HEAD??0)).toFixed(1)})`);mark.setAttribute('transform',`rotate(${(az??0).toFixed(1)})`);rose.querySelectorAll('.nw').forEach(q=>q.setAttribute('transform',`rotate(${(HEAD??0).toFixed(1)} ${q.getAttribute('x')} ${q.getAttribute('y')})`));mark.style.display=az==null?'none':'';
+  tip.style.display=HEAD==null?'none':'';rose.firstChild.setAttribute('stroke',HEAD!=null&&az!=null&&Math.abs(offS(az-HEAD))<=8?'var(--hot)':'#3a4d7c');
+  a.textContent=v==null?'':HEAD==null?'Look to':'You face';b.textContent=v==null?'':Math.round(v)%360+'°';c.textContent=v==null?'':DIR[Math.round(v/45)%8]};
 function dome(){
   if(tab==='stars')starmap();
   if(!S)return;const {h,up,p,pts,r,e}=S;
@@ -473,9 +484,9 @@ function dome(){
   if(up){const [x,y]=spot(h);g+=`<g transform="translate(${x} ${y})"><circle r="21" fill="var(--hot)"/>${mini(p,16)}</g>`}
   else g+='<text y="34" text-anchor="middle" font-size="17" fill="var(--ink)">Below the horizon</text>';
   if(HEAD!=null)g+='<path d="M0-152L-11-134H11Z" fill="var(--ink)"/>';
-  $('dome').innerHTML=g;
+  $('dome').innerHTML=g;dial('cd',up||r?(up?h:r).az:null);$('ct').textContent=up?'Compass to the moon':r?'Compass to where the moon will rise':'Compass';
   if(HEAD!=null){const to=up?h.az:r?r.az:h.az,d=mod(to-HEAD+180,360)-180,n=Math.round(Math.abs(d));
-    $('cs').textContent=(up&&h.alt>=75?'The moon is almost straight up. ':n<=8?(up?'You are facing the moon. Look '+Math.round(h.alt)+'° up. ':'You are facing where it will rise. '):`Turn ${d>0?'right':'left'} ${n}°. `)+`You are facing ${Math.round(HEAD)%360}°.`}
+    $('cs').textContent=(up&&h.alt>=75?'The moon is almost straight up. ':n<=8?(up?'You are facing the moon. Look '+Math.round(h.alt)+'° up. ':'You are facing where it will rise. '):`Turn ${d>0?'right':'left'} ${n}°.`)}
 }
 // Stars for finding directions. Positions: J2000, [right ascension, declination, brightness] in degrees.
 const STR={"orion":[[88.79,7.41,0.45],[81.28,6.35,1.64],[83.78,9.93,3.39],[83,-0.3,2.25],[84.05,-1.2,1.69],[85.19,-1.94,1.74],[86.94,-9.67,2.07],[78.63,-8.2,0.18]],"cross":[[186.65,-63.1,0.77],[187.79,-57.11,1.59],[191.93,-59.69,1.25],[183.79,-58.75,2.79],[219.9,-60.83,-0.01],[210.96,-60.37,0.61]],"dipper":[[165.93,61.75,1.81],[165.46,56.38,2.34],[178.46,53.69,2.41],[183.86,57.03,3.32],[193.51,55.96,1.76],[200.98,54.93,2.23],[206.89,49.31,1.85]],"cass":[[2.29,59.15,2.28],[10.13,56.54,2.24],[14.18,60.72,2.15],[21.45,60.24,2.66],[28.6,63.67,3.35]],"aquila":[[297.7,8.87,0.76],[296.56,10.61,2.72],[298.83,6.41,3.71],[291.37,3.11,3.36],[286.35,13.86,2.99],[302.83,-0.82,3.24],[286.56,-4.88,3.43]],"canopus":[[95.99,-52.7,-0.62],[101.29,-16.72,-1.44]],"pole":[[37.95,89.26,1.97]]},BG=[[2.1,29.1,2.1],[2.3,59.1,2.3],[3.3,15.2,2.8],[6.4,-77.3,2.8],[6.6,-42.3,2.4],[10.1,56.5,2.2],[10.9,-18,2],[14.2,60.7,2.2],[17.4,35.6,2.1],[21.5,60.2,2.7],[24.4,-57.2,0.5],[28.7,20.8,2.6],[29.7,-61.6,2.9],[31,42.3,2.1],[31.8,23.5,2],[32.4,35,3],[38,89.3,2],[44.6,-40.3,2.9],[45.6,4.1,2.5],[46.2,53.5,2.9],[47,41,2.1],[51.1,49.9,1.8],[56.9,24.1,2.9],[58.5,31.9,2.8],[59.5,40,2.9],[59.5,-13.5,3],[69,16.5,0.9],[74.2,33.2,2.7],[77,-5.1,2.8],[78.6,-8.2,0.2],[79.2,46,0.1],[81.3,6.3,1.6],[81.6,28.6,1.7],[82.1,-20.8,2.8],[83,-0.3,2.3],[83.2,-17.8,2.6],[83.9,-5.9,2.8],[84.1,-1.2,1.7],[84.4,21.1,3],[84.9,-34.1,2.7],[85.2,-1.9,1.7],[86.9,-9.7,2.1],[88.8,7.4,0.5],[89.9,44.9,1.9],[89.9,37.2,2.7],[95.7,-18,2],[95.7,22.5,2.9],[96,-52.7,-0.6],[99.4,16.4,1.9],[101.3,-16.7,-1.4],[102.5,-50.6,2.9],[104.7,-29,1.5],[107.1,-26.4,1.8],[109.3,-37.1,2.7],[111,-29.3,2.5],[111.8,8.3,2.9],[113.6,31.9,1.6],[114.8,5.2,0.4],[116.3,28,1.2],[120.9,-40,2.2],[121.9,-24.3,2.8],[122.4,-47.3,1.8],[125.6,-59.5,1.9],[131.2,-54.7,1.9],[137,-43.4,2.2],[138.3,-69.7,1.7],[139.3,-59.3,2.2],[140.5,-55,2.5],[141.9,-8.7,2],[146.5,23.8,3],[146.8,-65.1,2.9],[152.1,12,1.4],[155,19.8,2],[160.7,-64.4,2.7],[161.7,-49.4,2.7],[165.5,56.4,2.3],[165.9,61.8,1.8],[167.4,44.5,3],[168.5,20.5,2.6],[177.3,14.6,2.1],[178.5,53.7,2.4],[182.1,-50.7,2.6],[183.8,-58.7,2.8],[184,-17.5,2.6],[186.6,-63.1,0.8],[187.5,-16.5,2.9],[187.8,-57.1,1.6],[188.6,-23.4,2.7],[189.3,-69.1,2.7],[190.4,-49,2.2],[190.4,-1.4,2.7],[191.9,-59.7,1.3],[193.5,56,1.8],[194,38.3,2.9],[195.5,11,2.9],[199.7,-23.2,3],[200.1,-36.7,2.8],[201,54.9,2.2],[201.3,-11.2,1],[205,-53.5,2.3],[206.9,49.3,1.9],[208.7,18.4,2.7],[208.9,-47.3,2.6],[211,-60.4,0.6],[211.7,-36.4,2.1],[213.9,19.2,0],[218.9,-42.2,2.3],[219.9,-60.8,1.4],[219.9,-60.8,0],[220.5,-47.4,2.3],[221.2,27.1,2.4],[222.7,74.2,2.1],[222.7,-16,2.8],[224.6,-43.1,2.7],[229.3,-9.4,2.6],[229.7,-68.7,2.9],[230.2,71.8,3],[233.7,26.7,2.2],[233.8,-41.2,2.8],[236.1,6.4,2.6],[238.8,-63.4,2.8],[239.7,-26.1,2.9],[240.1,-22.6,2.3],[241.4,-19.8,2.6],[243.6,-3.7,2.7],[245.3,-25.6,2.9],[246,61.5,2.7],[247.4,-26.4,1.1],[247.6,21.5,2.8],[249,-28.2,2.8],[249.3,-10.6,2.5],[250.3,31.6,2.8],[252.2,-69,1.9],[252.5,-34.3,2.3],[253,-38,3],[257.6,-15.7,2.4],[258.7,14.4,2.8],[261.3,-55.5,2.8],[262.6,52.3,2.8],[262.7,-37.3,2.7],[263,-49.9,2.8],[263.4,-37.1,1.6],[263.7,12.6,2.1],[264.3,-43,1.9],[265.6,-39,2.4],[265.9,4.6,2.8],[266.9,-40.1,3],[269.2,51.5,2.2],[271.5,-30.4,3],[275.2,-29.8,2.7],[276,-34.4,1.8],[277,-25.4,2.8],[279.2,38.8,0],[283.8,-26.3,2.1],[285.7,-29.9,2.6],[286.4,13.9,3],[287.4,-21,2.9],[296.2,45.1,2.9],[296.6,10.6,2.7],[297.7,8.9,0.8],[305.6,40.3,2.2],[306.4,-56.7,1.9],[310.4,45.3,1.3],[311.6,34,2.5],[319.6,62.6,2.5],[322.9,-5.6,2.9],[326,9.9,2.4],[326.8,-16.1,2.9],[328.5,-37.4,3],[331.4,-0.3,3],[332.1,-47,1.7],[334.6,-60.3,2.9],[340.7,-46.9,2.1],[340.8,30.2,2.9],[344.4,-29.6,1.2],[345.9,28.1,2.4],[346.2,15.2,2.5]];
@@ -539,7 +550,7 @@ function guide(){
   $('hw').textContent=live?'Now':'Back to now';
   $('sgn').textContent=(['','One guide that works','Two guides that work','Three guides that work','Four guides that work','Five guides that work','Six guides that work'][keys.length])+' well from '+pn()+'.';
   $('sl').innerHTML=order.map(q=>{const z=w[q],h=hz(R0(STR[q][GD[q].m].v));return `<button data-k="${q}" aria-pressed="${q===g}"><b>${GD[q].n}</b><span lang="ar">${GD[q].a}</span><small>Shows ${GD[q].f}. ${!z.a?'Not visible tonight':now(q)?'Up now, '+(h.alt>75?'overhead':'in the '+dirOf(h.az)):'From '+clock(z.a)}.</small></button>`}).join('');
-  SMAP={R,t,g,up,ch,n:d.n};starmap();
+  SMAP={R,t,g,up,ch,n:d.n.split(',')[0],vis:!!x.a};starmap();
 }
 let SMAP=null;
 // Faceless stick figures that show the gestures. The side view is measured from the eye, so its angles and fists are true.
@@ -569,7 +580,7 @@ function hands({g,d,x,up,t,al,face,fist,ch,word,aim,low,top,nerr,err,fs,side,wes
   const wh=dirOf(ch.az),L=[];
   if(al>=75)L.push(hrow(sideman(0,al),'1. Look up',`Lean your head back. ${the} is almost straight above you, slightly to the ${wh}. You do not need to count fists.`));
   else{
-    L.push(hrow(backman(cap(wh)),'1. Turn',`Stand and face ${wh}, compass ${face}°. No compass? The sun sets roughly in the west.`));
+    L.push(hrow(backman(cap(wh)),'1. Turn',`Use the compass above to face ${wh}, ${face}°. No compass? The sun sets roughly in the west.`));
     L.push(hrow(sideman(1)+'<path d="M84 74L98 60" stroke="#5a6d9c" stroke-width="1.500"/><circle cx="110" cy="38" r="31" fill="#111a30" stroke="#5a6d9c" stroke-width="1.500"/>'+fistd(97,38,.95)+'<path d="M110 23h4v30h-4" stroke="var(--hot)" stroke-width="2"/>'+ft(117,43,'10°','var(--hot)','start',13),'2. Make a fist','Stretch your arm out straight. Close one eye. Rest the bottom of your fist on the horizon, where the sky meets the sea.'));
     L.push(hrow(sideman(fist,al),fist>1?`3. Count ${fist} fists up`:'3. Look just above it',fist>1?`Put one fist on top of the other${fist>2?', swapping hands as you climb':''}. Keep both arms straight. ${the} is near the top of fist ${fist}.`:`${the} is low, near the top of your first fist.`,al<27));
   }
@@ -618,7 +629,7 @@ function view({P,d,g,line,word,pole,R,ch,t}){
   $('fv').innerHTML=o;
 }
 function starmap(){
-  if(!SMAP)return;const {R,t,g,up,ch,n}=SMAP;
+  if(!SMAP)return;const {R,t,g,up,ch,n,vis}=SMAP;
   let o='<circle r="150" fill="#111a30"/>'+`<path d="M0-150V150M-150 0H150" stroke="#3a4d7c" transform="rotate(${-(HEAD??0)})"/>`;
   o+=[['N','North',0],['E','East',90],['S','South',180],['W','West',270]].map(x=>{const [X,Y]=spot({alt:0,az:x[2]},HEAD==null?173:172);return `<text x="${X}" y="${Y}" text-anchor="middle" dominant-baseline="central" font-size="17" font-weight="600" fill="var(--ink)">${HEAD==null?x[1]:x[0]}</text>`}).join('');
   for(const b of BV){const h=hz(R(b.v));if(h.alt>0){const [x,y]=spot(h);o+=`<circle cx="${x}" cy="${y}" r="1.300" fill="#94a5c9"/>`}}
@@ -630,9 +641,10 @@ function starmap(){
     lb+=`<text x="${Math.max(-196+w,Math.min(196-w,cn?cn[0]:x)).toFixed(1)}" y="${(cn?cn[1]+18:yt<-112?yb+18:yt-9).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="${on?600:400}" fill="${col}" stroke="#111a30" stroke-width="4" paint-order="stroke" stroke-linejoin="round">${nm}</text>`}
   o+=lb;if(HEAD!=null)o+='<path d="M0-152L-11-134H11Z" fill="var(--ink)"/>';
   $('sm').innerHTML=o;$('smt').textContent='The guide stars at '+clock(t)+'.';
+  dial('scd',vis?ch.az:null);$('sct').textContent=vis?'Compass to '+(g==='dipper'||g==='cross'?'the ':'')+n+(up?'':' at '+clock(t)):'Compass';
   $('scb').hidden=$('cb').hidden;$('scb').textContent=$('cb').textContent;
   if(HEAD==null)$('scs').textContent=$('cb').hidden?'':$('cs').textContent;
-  else{const df=offS(ch.az-HEAD),m=Math.round(Math.abs(df));$('scs').textContent=(!up?'':ch.alt>=75?n+' is almost straight up. ':m<=8?`You are facing ${n}. Look ${Math.round(ch.alt)}° up. `:`Turn ${df>0?'right':'left'} ${m}° to face ${n}. `)+`You are facing ${Math.round(HEAD)%360}°.`}
+  else{const df=offS(ch.az-HEAD),m=Math.round(Math.abs(df));$('scs').textContent=(!vis?'You are facing '+dirOf(HEAD)+'.':ch.alt>=75?n+(up?' is':' will be')+' almost straight up. ':m<=8?(up?`You are facing ${n}. Look ${Math.round(ch.alt)}° up. `:`You are facing where ${n} will be. `):`Turn ${df>0?'right':'left'} ${m}° to face ${up?n:'where '+n+' will be'}.`)}
 }
 function sky(p){
   const h=look(T),up=h.alt>0,rs=(d,t,l)=>{const x=A.SearchRiseSet('Moon',OBS,d,new Date(t),l);return x?+x.date:0};
@@ -771,7 +783,7 @@ const compass=()=>{
     if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(on)dome()});
   };
   const ev=['deviceorientation','deviceorientationabsolute'];
-  const off=t=>{on=false;clearTimeout(sil);ev.forEach(x=>removeEventListener(x,read));HEAD=null;$('cb').textContent='Start live compass';dome();say(t||'')};
+  const off=t=>{on=false;clearTimeout(sil);ev.forEach(x=>removeEventListener(x,read));HEAD=null;$('cb').textContent='Start live compass';dome();say(t||'Hold the phone flat, then start.')};
   $('cb').onclick=async()=>{
     if(on)return off();
     say('Starting…');
