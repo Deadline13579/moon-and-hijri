@@ -3,11 +3,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Moon &amp; Hijri</title>
 <meta name="description" content="Moon phases on a ring of Hijri nights, the sky over Malé, a Hijri calendar and tide strength. New days begin at Maghrib.">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Moon &amp; Hijri"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#0b2b33">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png?v=2"><link rel="icon" href="icon-192.png?v=2">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Moon &amp; Hijri"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#000000">
 <link rel="stylesheet" href="fonts.css">
 <style>
-:root{color-scheme:dark;--bg:#0b2b33;--deep:#07212a;--mid:#17505a;--ink:#f6efdf;--soft:#b9d3d1;--hot:#ff8465;--moon:#f3e8cc}
+:root{color-scheme:dark;--bg:#000000;--deep:#070a12;--mid:#111a30;--ink:#f2f5fb;--soft:#a7b2ca;--hot:#6ea0ff;--moon:#eceff6}
 *{box-sizing:border-box;min-width:0;touch-action:pan-x pan-y!important}input[type=range]{touch-action:pan-y!important}
 html{-webkit-text-size-adjust:100%}svg,summary,#tabs{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
@@ -16,7 +16,7 @@ h2{font-size:28px;margin-bottom:6px}p{margin:0}
 .band{padding:28px max(16px,5vw)}.in{max-width:1080px;margin:auto}
 .soft{color:var(--soft)}
 button,input{font:inherit;color:inherit}
-button{min-height:44px;min-width:44px;padding:0 16px;border:0;border-radius:22px;background:var(--mid);cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+button{min-height:44px;min-width:44px;padding:0 16px;border:0;border-radius:22px;background:#1f3159;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 [lang=ar]{font-family:"Noto Naskh Arabic","Geeza Pro","Noto Sans Arabic",serif;font-weight:700}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -30,9 +30,9 @@ header h1{font-size:24px}header{align-items:center!important}#hj{line-height:1.3
 #wheel{width:100%;max-width:520px;margin:auto;display:block;touch-action:manipulation}
 #wheel .dot{cursor:pointer}
 #top .in{grid-template-areas:"w" "d" "p"}#wheel{grid-area:w}#disc{grid-area:d;font-size:15px;line-height:1.5;background:var(--deep);border-radius:14px;padding:14px 16px}
-#disc summary{min-height:48px;margin-top:12px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;background:var(--hot);color:#2a0f08;border-radius:24px;font-size:16px;font-weight:600}
+#disc summary{min-height:48px;margin-top:12px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;background:var(--hot);color:#04102b;border-radius:24px;font-size:16px;font-weight:600}
 #disc summary::-webkit-details-marker{display:none}#disc summary:active{opacity:.8}
-#disc summary::after{content:"";width:10px;height:10px;border:solid #2a0f08;border-width:0 2.5px 2.5px 0;transform:translateY(-3px) rotate(45deg)}#disc [open]>summary::after{transform:translateY(3px) rotate(225deg)}
+#disc summary::after{content:"";width:10px;height:10px;border:solid #04102b;border-width:0 2.5px 2.5px 0;transform:translateY(-3px) rotate(45deg)}#disc [open]>summary::after{transform:translateY(3px) rotate(225deg)}
 #disc .o,#disc [open]>summary .c{display:none}#disc [open]>summary .o{display:inline}#disc details>div{padding-top:16px}.ex2 h3{font:600 22px/1.2 "Reem Kufi",sans-serif;margin:22px 0 6px}.ex2 h3:first-child{margin-top:0}.ex2 p+p{margin-top:12px}.ex2 svg{display:block;width:100%;max-width:340px;margin:14px auto}.ex2 ul{margin:0;padding-left:20px}.ex2 li{margin-top:10px;padding-left:2px}.ex2 [lang=ar]{font-size:20px;line-height:1.3}#disc #hw2 summary{background:var(--moon)}
 #phase{font:600 36px/1.1 "Reem Kufi",sans-serif}
 #where{font-size:19px;margin-top:6px}#where b,.rm-where b{color:var(--hot);font-weight:600}
@@ -40,7 +40,7 @@ header h1{font-size:24px}header{align-items:center!important}#hj{line-height:1.3
 #when{margin-top:8px}
 .ctl{display:grid;gap:10px;margin-top:16px}
 .row{display:flex;gap:8px}.row button{padding:0 6px;white-space:nowrap}.row>*{flex:1}
-#live{background:var(--hot);color:#2a0f08;font-weight:600}#live[aria-pressed=false]{background:var(--mid);color:var(--ink);font-weight:400}
+#live{background:var(--hot);color:#04102b;font-weight:600}#live[aria-pressed=false]{background:#1f3159;color:var(--ink);font-weight:400}
 input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--hot)}
 input[type=date]{height:44px;border:0;border-radius:22px;background:var(--mid);padding:0 14px;font-size:16px;-webkit-appearance:none;appearance:none}
 @media(min-width:820px){#top .in{grid-template-columns:1.1fr 1fr;grid-template-areas:"w p" "d d"}}
@@ -52,7 +52,7 @@ input[type=date]{height:44px;border:0;border-radius:22px;background:var(--mid);p
 <h3>What the ring shows</h3>
 <ul><li><b>The ring</b> is one Hijri month. Each number is a night, starting with night 1 at the top and going round clockwise.</li>
 <li><b>The small moons</b> show how the moon looks on each night. Tap one to go to that night.</li>
-<li><b>The orange circle</b> marks the night you are viewing.</li>
+<li><b>The blue circle</b> marks the night you are viewing.</li>
 <li><b>The lighter part</b> marks the white days: the 13th, 14th and 15th, when the moon is full or close to it.</li>
 <li><b>The big moon</b> shows how the moon looks at the time you are viewing.</li></ul>
 <h3>Why it starts at Maghrib</h3>
@@ -72,7 +72,7 @@ input[type=date]{height:44px;border:0;border-radius:22px;background:var(--mid);p
 <style>
 #facts{background:var(--mid)}
 #facts dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;margin:0}
-#facts dt{font-size:14px;color:#d3e6e3}#facts dd{margin:0;font-size:22px;font-weight:600;line-height:1.25}
+#facts dt{font-size:14px;color:#c6cfe2}#facts dd{margin:0;font-size:22px;font-weight:600;line-height:1.25}
 @media(min-width:820px){#dl>:last-child:nth-child(odd){grid-column:auto}#facts dl{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <section class="band" id="facts" data-tab="moon"><div class="in"><dl id="dl"></dl></div></section>
@@ -81,7 +81,7 @@ input[type=date]{height:44px;border:0;border-radius:22px;background:var(--mid);p
 #sky{background:var(--deep)}#sky .in{display:grid;gap:18px 40px;align-items:center}
 #dome{width:100%;max-width:400px;margin:auto;display:block}
 #slot-sky #tc{margin:16px 0 20px}#sw{font-size:20px;line-height:1.35;font-weight:600}#sh{margin-top:8px}
-#cn{margin-top:14px;font-size:17px}#cn b{font-size:26px;font-weight:600;color:var(--hot)}#cb{margin-top:12px;background:var(--hot);color:#2a0f08;font-weight:600}#cs{font-size:15px;margin-top:8px}
+#cn{margin-top:14px;font-size:17px}#cn b{font-size:26px;font-weight:600;color:var(--hot)}#cb{margin-top:12px;background:var(--hot);color:#04102b;font-weight:600}#cs{font-size:15px;margin-top:8px}
 #rs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 0}
 #rs dt{font-size:14px;color:var(--soft)}#rs dd{margin:0;font-size:20px;font-weight:600}#rs small{display:block;font-size:13px;font-weight:400;color:var(--soft);line-height:1.35}
 @media(min-width:820px){#sky .in{grid-template-columns:1fr 1fr}}
@@ -94,30 +94,30 @@ input[type=date]{height:44px;border:0;border-radius:22px;background:var(--mid);p
 </div></section>
 
 <style>
-.th{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.th h2{margin:0}.vt{background:var(--hot);color:#2a0f08;font-weight:600}.vt:disabled{background:var(--mid);color:var(--ink);font-weight:400;cursor:default}
-#tide{background:#12444e}#tw{font-size:20px;font-weight:600;line-height:1.35;margin-top:4px}
+.th{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.th h2{margin:0}.vt{background:var(--hot);color:#04102b;font-weight:600}.vt:disabled{background:var(--mid);color:var(--ink);font-weight:400;cursor:default}
+#tide{background:#10172a}#tw{font-size:20px;font-weight:600;line-height:1.35;margin-top:4px}
 #tp{margin-top:10px}#tp b{font-size:30px;font-weight:600;line-height:1.1;margin-right:6px}
-#tide .ax{font-size:14px;color:#d3e6e3;margin-top:20px}#tg{padding-left:46px}
+#tide .ax{font-size:14px;color:#c6cfe2;margin-top:20px}#tg{padding-left:46px}
 #tb{position:relative;display:flex;align-items:flex-end;gap:2px;height:160px;margin-top:30px;cursor:pointer}
-#tb u{position:absolute;left:-46px;right:0;border-top:1px solid #4a7f88;text-decoration:none;pointer-events:none}#tb u span{position:absolute;left:0;top:-10px;font-size:14px;line-height:20px;background:#12444e;padding-right:6px;color:#d3e6e3}
-#tb i{position:relative;font-style:normal}#tb i b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:15px;font-weight:600;background:#12444e;padding:0 4px;border-radius:4px;line-height:20px;margin-bottom:2px;z-index:1}#tb i:first-of-type b{left:0;transform:none}#tb i:last-of-type b{left:auto;right:0;transform:none}
-#tb i{flex:1;background:#4f97a0;border-radius:4px 4px 0 0}#tb .s{background:var(--hot)}#tb .w{background:#2f6e78}#tb .sel{background:var(--ink)}
-#tx{display:flex;gap:2px;margin-top:6px;font-size:14px;color:#d3e6e3}#tx span{flex:1;display:flex;justify-content:center;white-space:nowrap}#tx span b{font-weight:400;width:0;display:flex;justify-content:center}
-#tn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0 0}#tn dt{font-size:14px;color:#d3e6e3}#tn dd{margin:0;font-size:18px;font-weight:600;line-height:1.3}#tn small{display:block;font-size:14px;font-weight:400;color:#d3e6e3}
-#tide .k{font-size:15px;color:#d3e6e3;margin-top:14px;max-width:66ch}
+#tb u{position:absolute;left:-46px;right:0;border-top:1px solid #3a4d7c;text-decoration:none;pointer-events:none}#tb u span{position:absolute;left:0;top:-10px;font-size:14px;line-height:20px;background:#10172a;padding-right:6px;color:#c6cfe2}
+#tb i{position:relative;font-style:normal}#tb i b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:15px;font-weight:600;background:#10172a;padding:0 4px;border-radius:4px;line-height:20px;margin-bottom:2px;z-index:1}#tb i:first-of-type b{left:0;transform:none}#tb i:last-of-type b{left:auto;right:0;transform:none}
+#tb i{flex:1;background:#3a4d7c;border-radius:4px 4px 0 0}#tb .s{background:var(--hot)}#tb .w{background:#28365a}#tb .sel{background:var(--ink)}
+#tx{display:flex;gap:2px;margin-top:6px;font-size:14px;color:#c6cfe2}#tx span{flex:1;display:flex;justify-content:center;white-space:nowrap}#tx span b{font-weight:400;width:0;display:flex;justify-content:center}
+#tn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0 0}#tn dt{font-size:14px;color:#c6cfe2}#tn dd{margin:0;font-size:18px;font-weight:600;line-height:1.3}#tn small{display:block;font-size:14px;font-weight:400;color:#c6cfe2}
+#tide .k{font-size:15px;color:#c6cfe2;margin-top:14px;max-width:66ch}
 </style>
 <section class="band" id="tide" data-tab="tides" hidden><div class="in"><div class="th"><h2>Tide strength</h2><button class="vt" id="tl">View today</button></div><p id="tw"></p>
 <p id="tp"></p>
 <p class="ax">Rise and fall of the sea, as % of the strongest night this month</p>
 <div id="tg"><div id="tb" role="img" aria-label="Bars showing tide strength for each night of the Hijri month, as a percentage of the strongest night"></div><div id="tx" aria-hidden="true"></div></div>
 <p class="k"><b>What the percentage means:</b> it compares how far the sea rises and falls each night. 100% is the strongest night of the month, and 50% means about half that rise and fall. It is not the depth or height of the water.</p>
-<p class="k">Each bar is one night of the Hijri month. Orange nights are strong, dark ones are weak, and the pale bar is the night you are viewing. Tap a bar to go to it.</p>
+<p class="k">Each bar is one night of the Hijri month. Blue nights are strong, dark ones are weak, and the pale bar is the night you are viewing. Tap a bar to go to it.</p>
 <dl id="tn"></dl>
 <p class="k">Strong tides mean higher high tides, lower low tides and often faster currents. This is an estimate from the moon and sun only. It does not give tide times or heights, and wind and waves also change the sea. For swimming, diving, fishing or boat trips, check the Maldives Meteorological Service.</p>
 </div></section>
 
 <style>
-#upd{padding-block:20px}#upd .in{display:grid;grid-template-columns:14px minmax(0,1fr);gap:0 12px}#lamp{width:12px;height:12px;border-radius:50%;background:#7f9a99;margin-top:6px}#lamp.on{background:#8fe3b0}#upd b{font-weight:600}#upd p{font-size:15px}#upd a{color:var(--ink)}
+#upd{padding-block:20px}#upd .in{display:grid;grid-template-columns:14px minmax(0,1fr);gap:0 12px}#lamp{width:12px;height:12px;border-radius:50%;background:#94a5c9;margin-top:6px}#lamp.on{background:#8fe3b0}#upd b{font-weight:600}#upd p{font-size:15px}#upd a{color:var(--ink)}
 </style>
 <section class="band" id="upd" data-tab="moon" aria-live="polite"><div class="in"><span id="lamp"></span><div><b id="us">Connecting…</b><p id="un"></p><p class="soft" id="uc"></p></div></div></section>
 
@@ -158,25 +158,25 @@ input[type=date]{height:44px;border:0;border-radius:22px;background:var(--mid);p
 #dl2 li{border-top:1px solid var(--mid)}#dl2 summary{padding:13px 0;cursor:pointer;list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto 12px;gap:0 12px;align-items:center}#dl2 summary::-webkit-details-marker{display:none}
 #dl2 summary::after{content:"";width:9px;height:9px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}#dl2 [open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
 .ex{padding:2px 0 20px;max-width:66ch}.ex button{margin-top:16px}
-blockquote{margin:16px 0 0;padding:16px;background:var(--mid);border-radius:12px}blockquote [lang=ar]{font-size:23px;line-height:2;font-weight:600;margin-bottom:10px}blockquote cite{display:block;font-style:normal;font-size:14px;line-height:1.45;color:#d3e6e3;margin-top:10px}blockquote cite b{display:block;font-size:15px;font-weight:600;color:var(--ink)}
+blockquote{margin:16px 0 0;padding:16px;background:var(--mid);border-radius:12px}blockquote [lang=ar]{font-size:23px;line-height:2;font-weight:600;margin-bottom:10px}blockquote cite{display:block;font-style:normal;font-size:14px;line-height:1.45;color:#c6cfe2;margin-top:10px}blockquote cite b{display:block;font-size:15px;font-weight:600;color:var(--ink)}
 #dl2 b{font-size:18px;font-weight:600}#dl2 small{display:block;font-size:14px;line-height:1.45;color:var(--soft)}#dl2 .n{text-align:right;font-size:14px;color:var(--soft);line-height:1.2}#dl2 .n strong{display:block;font-size:24px;font-weight:600;color:var(--hot)}
-#ecl{background:#12444e}#ec{display:grid;gap:22px}#ec li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 14px;align-items:start}#ec svg{width:64px;height:64px}
-#ec b{font-size:18px;font-weight:600;line-height:1.3;display:block}#ec p{font-size:15px;line-height:1.45;color:#d3e6e3;margin-top:3px}#ec .y{color:var(--ink);font-weight:600}
+#ecl{background:#10172a}#ec{display:grid;gap:22px}#ec li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 14px;align-items:start}#ec svg{width:64px;height:64px}
+#ec b{font-size:18px;font-weight:600;line-height:1.3;display:block}#ec p{font-size:15px;line-height:1.45;color:#c6cfe2;margin-top:3px}#ec .y{color:var(--ink);font-weight:600}
 @media(min-width:820px){#ec{grid-template-columns:1fr 1fr}}
 .fine{font-size:15px;margin-top:16px;max-width:66ch}
 </style>
 <section class="band" id="dates" data-tab="calendar" hidden><div class="in"><h2>Special months and days</h2>
-<p class="soft">The <b style="color:var(--hot);font-weight:600">orange number</b> is how many nights are left until it starts. Each one begins at Maghrib the evening before its daytime. Tap one for its meaning and hadith.</p><ol id="dl2"></ol>
+<p class="soft">The <b style="color:var(--hot);font-weight:600">blue number</b> is how many nights are left until it starts. Each one begins at Maghrib the evening before its daytime. Tap one for its meaning and hadith.</p><ol id="dl2"></ol>
 <p class="fine soft">These are calculated. Ramadan, the Eids and the days of Hajj depend on the official announcement.</p>
 <p class="fine soft">Hadith numbers follow the standard numbering, with Sahih Muslim by Abd al-Baqi’s numbers. Some apps and websites number them differently. The English gives the meaning and is not a word-for-word translation. For rulings, ask a scholar you trust.</p></div></section>
 <style>
 #stars{background:var(--deep)}#stars .in{display:grid;gap:18px 40px}#stars .in>*{min-width:0}
-#stn{margin-top:4px}#fv{width:100%;display:block;border-radius:16px;margin-top:14px;background:#051a21}#sm{width:100%;max-width:400px;margin:auto;display:block}
+#stn{margin-top:4px}#fv{width:100%;display:block;border-radius:16px;margin-top:14px;background:#000000}#sm{width:100%;max-width:400px;margin:auto;display:block}
 #stars h3{font:600 28px/1.15 "Reem Kufi",sans-serif;margin:18px 0 0}#stars h3 [lang=ar]{color:var(--hot);font-size:26px}#sf{font-size:19px;font-weight:600;line-height:1.4;margin-top:6px}
 #so{margin:12px 0 0;padding-left:22px}#so li{padding-left:4px;margin-top:8px}#sx{margin-top:12px}
-#stars .row button{padding:0 8px}#sgo,#scb{margin-top:14px;background:var(--hot);color:#2a0f08;font-weight:600}#scs{font-size:15px;margin-top:8px}
+#stars .row button{padding:0 8px}#sgo,#scb{margin-top:14px;background:var(--hot);color:#04102b;font-weight:600}#scs{font-size:15px;margin-top:8px}
 #sl{display:grid;gap:8px;margin-top:12px}#sl button{border-radius:14px;padding:10px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;text-align:left;align-items:center}
-#sl b{font-weight:600;font-size:17px}#sl [lang=ar]{font-size:21px;line-height:1.4}#sl small{font-size:14px;color:#d3e6e3;grid-column:1/-1}#sl [aria-pressed=true]{box-shadow:0 0 0 2px var(--hot)}
+#sl b{font-weight:600;font-size:17px}#sl [lang=ar]{font-size:21px;line-height:1.4}#sl small{font-size:14px;color:#c6cfe2;grid-column:1/-1}#sl [aria-pressed=true]{box-shadow:0 0 0 2px var(--hot)}
 #slot-stars #tc{margin-top:20px}#stars h2+p{margin-top:2px}.sq{border-top:1px solid var(--mid);padding-top:18px}.sq p+p{margin-top:8px}.sq [lang=ar]{font-size:23px;line-height:1.9}
 @media(min-width:820px){#stars .in{grid-template-columns:1fr 1fr}.sq{grid-column:1/-1}}
 </style>
@@ -194,9 +194,9 @@ blockquote{margin:16px 0 0;padding:16px;background:var(--mid);border-radius:12px
 </div></section>
 
 <section class="band" id="ecl" data-tab="sky" hidden><div class="in"><h2>Next eclipses</h2>
-<p style="color:#d3e6e3">Times are for Malé.</p><ul id="ec"></ul>
+<p style="color:#c6cfe2">Times are for Malé.</p><ul id="ec"></ul>
 <div id="eh"></div>
-<p class="fine" style="color:#d3e6e3"><b>Protect your eyes.</b> Never look at a solar eclipse without certified eclipse glasses, even when most of the sun is covered. A lunar eclipse is safe to watch.</p></div></section>
+<p class="fine" style="color:#c6cfe2"><b>Protect your eyes.</b> Never look at a solar eclipse without certified eclipse glasses, even when most of the sun is covered. A lunar eclipse is safe to watch.</p></div></section>
 
 <style>#note p{max-width:66ch;margin-top:12px}</style>
 <section class="band" id="note" data-tab="moon" style="background:var(--deep)"><div class="in"><h2>Good to know</h2>
@@ -206,7 +206,7 @@ blockquote{margin:16px 0 0;padding:16px;background:var(--mid);border-radius:12px
 
 <style>
 body{padding:env(safe-area-inset-top,0px) 0 calc(74px + env(safe-area-inset-bottom,0px))}
-#tabs{position:fixed;inset:auto 0 0;display:flex;justify-content:center;background:#051a21;border-top:1px solid var(--mid);z-index:5;padding-bottom:env(safe-area-inset-bottom,0px)}
+#tabs{position:fixed;inset:auto 0 0;display:flex;justify-content:center;background:#000000;border-top:1px solid var(--mid);z-index:5;padding-bottom:env(safe-area-inset-bottom,0px)}
 #tabs button{flex:1;max-width:180px;min-height:64px;padding:8px 0 6px;border-radius:0;background:none;color:var(--soft);font-size:14px;line-height:1.2;display:grid;justify-items:center;gap:3px}
 #tabs svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #tabs [aria-current]{color:var(--hot);font-weight:600}#tabs button:focus-visible{outline-offset:-4px}
@@ -227,7 +227,7 @@ const mod=(a,n)=>((a%n)+n)%n;
 const ph=t=>A.MoonPhase(new Date(t));
 const name=p=>{const n=[[7,'New moon'],[83,'Waxing crescent'],[97,'First quarter'],[173,'Waxing gibbous'],[187,'Full moon'],[263,'Waning gibbous'],[277,'Last quarter'],[353,'Waning crescent'],[361,'New moon']];return n.find(x=>p<x[0])[1]};
 const lit=(p,r)=>{const w=p>180,q=w?360-p:p,c=Math.cos(q*Math.PI/180)*r;return `<path d="M0 ${-r}A${r} ${r} 0 0 1 0 ${r}A${Math.abs(c).toFixed(2)} ${r} 0 0 ${c>0?0:1} 0 ${-r}Z"${w?' transform="scale(-1 1)"':''}`};
-const mini=(p,r)=>`<circle r="${r}" fill="#2c6670"/>${lit(p,r)} fill="var(--moon)"/>`;
+const mini=(p,r)=>`<circle r="${r}" fill="#28365a"/>${lit(p,r)} fill="var(--moon)"/>`;
 const icon=p=>`<svg viewBox="-13 -13 26 26" aria-hidden="true">${mini(p,12)}</svg>`;
 const pt=(deg,r)=>{const a=(180+deg)*Math.PI/180;return[(r*Math.cos(a)).toFixed(1),(-r*Math.sin(a)).toFixed(1)]};
 const f=(t,o)=>new Date(t).toLocaleString('en-GB',o);
@@ -258,14 +258,14 @@ function wheel(p,smooth){
   const h=hij(T),maria='<path d="M-44-34C-26-54-4-46-6-28S-30-8-40-12-56-20-44-34ZM8-40C22-50 38-40 34-26S10-18 6-26 0-34 8-40ZM30-12C46-18 56-4 48 8S28 10 24 2 22-8 30-12ZM-50 2C-36-6-18 4-20 20S-42 36-52 24-58 8-50 2Z"/><circle cx="6" cy="50" r="6"/><circle cx="20" cy="34" r="4"/><circle cx="-8" cy="32" r="3.5"/><circle cx="58" cy="-24" r="5"/>';
   const len=h?mlen(h.m):30,at=(i,r)=>{const a=(i/len*360-90)*Math.PI/180;return[(r*Math.cos(a)).toFixed(2),(r*Math.sin(a)).toFixed(2)]},key=h?h.m+','+adj+','+ST[h.m]:'none';
   if(key!==ringKey){ringKey=key;let s='<circle r="216" fill="var(--mid)"/>';
-    const [a,b]=at(11.5,216),[c,d]=at(14.5,216);s+=`<path d="M0 0L${a} ${b}A216 216 0 0 1 ${c} ${d}Z" fill="#2c7480"/><circle r="140" fill="var(--deep)"/>`;
+    const [a,b]=at(11.5,216),[c,d]=at(14.5,216);s+=`<path d="M0 0L${a} ${b}A216 216 0 0 1 ${c} ${d}Z" fill="#1d3566"/><circle r="140" fill="var(--deep)"/>`;
     if(h)for(let i=0;i<len;i++){const t=maghrib(mstart(h.m)+i-1)+108e5,[x,y]=at(i,163),[u,v]=at(i,196);
       s+=`<g class="dot" data-t="${t}"><title>Night of ${i+1} ${HM[h.month-1]}</title><path d="M${at(i-.5,216)}A216 216 0 0 1 ${at(i+.5,216)}L${at(i+.5,140)}A140 140 0 0 0 ${at(i-.5,140)}Z" fill="transparent"/><g transform="translate(${x} ${y})">${mini(ph(t),11)}</g><text data-i="${i}" x="${u}" y="${v}" text-anchor="middle" dominant-baseline="central" font-size="17" fill="var(--ink)">${i+1}</text></g>`}
     $('wheel').innerHTML=s+`<g id="rh"></g><g id="rb"></g>`}
   if(h){const f=smooth?h.day-1+Math.min(.999,Math.max(0,(T-maghrib(mstart(h.m)+h.day-2))/D)):h.day-1,[x,y]=at(f,163);
     $('rh').innerHTML=`<g transform="translate(${x} ${y})"><circle r="20" fill="var(--hot)"/>${mini(p,14)}</g>`;
     const on=String(h.day-1);for(const e of $('wheel').querySelectorAll('text[data-i]')){const q=e.dataset.i===on;if(q!==(e.getAttribute('font-weight')==='600')){e.setAttribute('font-weight',q?600:400);e.setAttribute('fill',q?'var(--hot)':'var(--ink)')}}}
-  $('rb').innerHTML=`<defs><radialGradient id="mg" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#e2d2ab"/></radialGradient><clipPath id="mc">${lit(p,74)}/></clipPath></defs><g transform="scale(1.5)"><circle r="74" fill="#174650"/><g fill="#123b44">${maria}</g><g clip-path="url(#mc)"><circle r="74" fill="url(#mg)"/><g fill="#cdbb94">${maria}</g></g></g>`;
+  $('rb').innerHTML=`<defs><radialGradient id="mg" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#e2d2ab"/></radialGradient><clipPath id="mc">${lit(p,74)}/></clipPath></defs><g transform="scale(1.5)"><circle r="74" fill="#10172a"/><g fill="#0a0f1d">${maria}</g><g clip-path="url(#mc)"><circle r="74" fill="url(#mg)"/><g fill="#cdbb94">${maria}</g></g></g>`;
 }
 const nix=t=>{const c=civil(t);return c+(t>=maghrib(c)?1:0)};
 const nextUp=()=>{const [t,n]=[[0,'New moon'],[180,'Full moon']].map(([a,n])=>[+A.SearchMoonPhase(a,new Date(T),31).date,n]).sort((x,y)=>x[0]-y[0])[0],k=nix(t)-nix(T);return n+' <b>'+(k<1?'today':'in '+k+(k>1?' nights':' night'))+'</b>'};
@@ -386,7 +386,7 @@ let ecDone=false;
 function eclipses(){
   if(ecDone)return;ecDone=true;
   const now=new Date(),mv=(t,o)=>new Date(t).toLocaleString('en-GB',{...o,timeZone:'Indian/Maldives'}),dt=t=>mv(t,{...day,year:'numeric'}),hr=t=>mv(t,tm),cap=x=>x[0].toUpperCase()+x.slice(1);
-  const pic=(so,k)=>so?`<svg viewBox="-32 -32 64 64" aria-hidden="true"><clipPath id="sc"><circle r="26.5"/></clipPath><circle r="26" fill="#ffd27a"/><circle cx="${k==='partial'?-12:0}" cy="${k==='partial'?-8:0}" r="${k==='annular'?20:k==='total'?24:25}" fill="#12444e" clip-path="url(#sc)"/></svg>`:`<svg viewBox="-32 -32 64 64" aria-hidden="true"><circle r="26" fill="${k==='total'?'#b9583f':'var(--moon)'}"/>${k==='partial'?'<clipPath id="lc"><circle r="26"/></clipPath><circle cx="-18" cy="-12" r="30" fill="#7d3a2b" clip-path="url(#lc)"/>':''}</svg>`;
+  const pic=(so,k)=>so?`<svg viewBox="-32 -32 64 64" aria-hidden="true"><clipPath id="sc"><circle r="26.5"/></clipPath><circle r="26" fill="#ffd27a"/><circle cx="${k==='partial'?-12:0}" cy="${k==='partial'?-8:0}" r="${k==='annular'?20:k==='total'?24:25}" fill="#10172a" clip-path="url(#sc)"/></svg>`:`<svg viewBox="-32 -32 64 64" aria-hidden="true"><circle r="26" fill="${k==='total'?'#b9583f':'var(--moon)'}"/>${k==='partial'?'<clipPath id="lc"><circle r="26"/></clipPath><circle cx="-18" cy="-12" r="30" fill="#7d3a2b" clip-path="url(#lc)"/>':''}</svg>`;
   const row=(so,k,ti,li,ok)=>`<li>${pic(so,k)}<div><b>${ti}</b>${li.map((x,i)=>`<p${i===0&&ok?' class="y"':''}>${x}</p>`).join('')}</div></li>`;
   let o='';
   // solar: next one anywhere, then the next one seen from Malé
@@ -424,8 +424,8 @@ const spot=(h,r=150)=>{const k=r*(90-h.alt)/90,a=(h.az-(HEAD??0))*Math.PI/180;re
 function dome(){
   if(tab==='stars')starmap();
   if(!S)return;const {h,up,p,pts,r,e}=S;
-  let g='<circle r="150" fill="#17505a"/><circle r="100" fill="#1d5d67"/><circle r="50" fill="#246a75"/>';
-  g+=`<path d="M0-150V150M-150 0H150" stroke="#3b7f88" stroke-width="1" transform="rotate(${-(HEAD??0)})"/>`;
+  let g='<circle r="150" fill="#111a30"/><circle r="100" fill="#111a30"/><circle r="50" fill="#1d3566"/>';
+  g+=`<path d="M0-150V150M-150 0H150" stroke="#3a4d7c" stroke-width="1" transform="rotate(${-(HEAD??0)})"/>`;
   g+=[['N','North',0],['E','East',90],['S','South',180],['W','West',270]].map(x=>{const [X,Y]=spot({alt:0,az:x[2]},HEAD==null?173:172);return `<text x="${X}" y="${Y}" text-anchor="middle" dominant-baseline="central" font-size="17" font-weight="600" fill="var(--ink)">${HEAD==null?x[1]:x[0]}</text>`}).join('');
   g+=`<path d="${pts.map((q,i)=>(i?'L':'M')+spot(q).join(' ')).join('')}" fill="none" stroke="var(--hot)" stroke-width="3" stroke-linecap="round" ${up?'':'stroke-dasharray="2 8"'}/>`;
   for(const [q,w] of [[r,'Rises'],[e,'Sets']]){const [x,y]=spot({alt:0,az:q.az}),R=x>0;g+=`<circle cx="${x}" cy="${y}" r="6" fill="var(--hot)"/><text x="${+x+(R?-14:14)}" y="${+y+(y<-110?24:-14)}" text-anchor="${R?'end':'start'}" font-size="15" fill="var(--ink)">${w}</text>`}
@@ -471,7 +471,7 @@ function guide(){
   const order=[...keys].sort((a,b)=>rank(a)-rank(b));
   const g=GS=pick||order[0],d=GD[g],x=w[g],up=now(g),t=x.a?(up?T:x.a+(Math.min(x.b-x.a,72e5))/2):x.top;GV=up||!x.a?0:t;
   const R=rotAt(t),P=STR[g].map(q=>R(q.v)),main=hz(P[d.m]),pole=R(STR.pole[0].v),ch=hz(g==='canopus'?P[0]:mid(g==='cross'?P.slice(0,4):P)),west=main.az>180;
-  $('stn').textContent=dark?'Orange dashes show where to look. A fist at arm’s length covers about 10° of sky.':'It is light outside now, so stars cannot be seen yet. '+(x.a?'The picture shows '+clock(t)+'.':'');
+  $('stn').textContent=dark?'Blue dashes show where to look. A fist at arm’s length covers about 10° of sky.':'It is light outside now, so stars cannot be seen yet. '+(x.a?'The picture shows '+clock(t)+'.':'');
   // the line that gives the direction
   let line=[],word='',aim=null;
   if(d.f==='north'){const from=P[d.m];for(let i=0;i<=20;i++)line.push(unit(from.map((q,j)=>q*(1-i/20)+pole[j]*i/20)));line.push(hv(hz(pole).az,0));word='North';aim=0}
@@ -506,16 +506,16 @@ function view({P,d,g,line,word,pole,R,ch,t}){
   const q=must.map(pj),x0=Math.min(...q.map(a=>a[0])),x1=Math.max(...q.map(a=>a[0])),y0=Math.min(...q.map(a=>a[1])),y1=Math.max(...q.map(a=>a[1]));
   const k=Math.min((W-84)/(x1-x0||.01),(H-84)/(y1-y0||.01),420),cx=W/2-k*(x0+x1)/2,cy=(H-22)/2-k*(y0+y1)/2;
   const at=v=>{const a=pj(v);return[+(cx+k*a[0]).toFixed(1),+(cy+k*a[1]).toFixed(1)]},inn=([x,y])=>x>-20&&x<W+20&&y>-20&&y<H+20,front=v=>dot(v,F)>-.5;
-  const pal='#b9d3d1',txt=(x,y,s,o='')=>`<text x="${Math.max(6,Math.min(W-6,x))}" y="${y}" fill="var(--ink)" stroke="#051a21" stroke-width="4" paint-order="stroke" stroke-linejoin="round" ${o}>${s}</text>`;
-  const rr=m=>Math.max(1.6,4.6-m*.95).toFixed(1);let o='<rect width="360" height="330" fill="#051a21"/>';
-  for(const b of BV){const v=R(b.v);if(v[2]<0||!front(v))continue;const a=at(v);if(inn(a))o+=`<circle cx="${a[0]}" cy="${a[1]}" r="${(rr(b.m)*.62).toFixed(1)}" fill="#7fa5a6"/>`}
+  const pal='#a7b2ca',txt=(x,y,s,o='')=>`<text x="${Math.max(6,Math.min(W-6,x))}" y="${y}" fill="var(--ink)" stroke="#000000" stroke-width="4" paint-order="stroke" stroke-linejoin="round" ${o}>${s}</text>`;
+  const rr=m=>Math.max(1.6,4.6-m*.95).toFixed(1);let o='<rect width="360" height="330" fill="#000000"/>';
+  for(const b of BV){const v=R(b.v);if(v[2]<0||!front(v))continue;const a=at(v);if(inn(a))o+=`<circle cx="${a[0]}" cy="${a[1]}" r="${(rr(b.m)*.62).toFixed(1)}" fill="#94a5c9"/>`}
   const ps=P.map(at);o+=`<path d="${d.l.map(([a,b])=>`M${ps[a]}L${ps[b]}`).join('')}" stroke="${pal}" stroke-width="2" fill="none" ${g==='canopus'?'stroke-dasharray="3 6"':''}/>`;
   if(line.length)o+=`<path d="M${line.filter(front).map(at).join('L')}" fill="none" stroke="var(--hot)" stroke-width="3" stroke-dasharray="1 8" stroke-linecap="round"/>`;
   P.forEach((v,i)=>{if(v[2]>-.02)o+=`<circle cx="${ps[i][0]}" cy="${ps[i][1]}" r="${rr(STR[g][i].m)}" fill="var(--ink)"/>`});
   const mo=look(t);if(mo.alt>0){const v=hv(mo.az,mo.alt),a=at(v);if(front(v)&&a[0]>14&&a[0]<W-14&&a[1]>14&&a[1]<H-30)o+=`<g transform="translate(${a})">${mini(ph(t),11)}</g>`+txt(a[0],a[1]+27,'Moon','font-size="14" text-anchor="middle"')}
   // ground
   const ho=[];for(let i=-110;i<=110;i+=5){const v=hv(az0+i,0);if(front(v))ho.push(at(v))}
-  o+=`<path d="M${ho.join('L')}L${W+900} ${H+900}L-900 ${H+900}Z" fill="#17505a"/>`;
+  o+=`<path d="M${ho.join('L')}L${W+900} ${H+900}L-900 ${H+900}Z" fill="#111a30"/>`;
   for(let i=0;i<8;i++){const v=hv(i*45,0);if(!front(v))continue;const [x,y]=at(v);if(x<0||x>W)continue;const big=i%2===0,n=DIR[i][0].toUpperCase()+DIR[i].slice(1),half=n.length*4.2,tx=Math.max(half+6,Math.min(W-half-6,x));o+=`<path d="M${x} ${y-6}v12" stroke="var(--ink)" stroke-width="2"/><text x="${tx}" y="${y+24}" text-anchor="middle" font-size="${big?17:14}" font-weight="${big?600:400}" fill="var(--ink)">${n}</text>`}
   if(word&&end){const [x,y]=at(hv(end.az,0));o+=`<path d="M${x} ${y+1}l-9-15h18z" fill="var(--hot)"/>`}
   const near=(p,s)=>{const R1=p[0]>W-s.length*9-20;return txt(p[0]+(R1?-11:11),p[1]+5,s,`font-size="15" text-anchor="${R1?'end':'start'}"`)};
@@ -526,15 +526,15 @@ function view({P,d,g,line,word,pole,R,ch,t}){
 }
 function starmap(){
   if(!SMAP)return;const {R,t,g,up,ch,n}=SMAP;
-  let o='<circle r="150" fill="#17505a"/>'+`<path d="M0-150V150M-150 0H150" stroke="#3b7f88" transform="rotate(${-(HEAD??0)})"/>`;
+  let o='<circle r="150" fill="#111a30"/>'+`<path d="M0-150V150M-150 0H150" stroke="#3a4d7c" transform="rotate(${-(HEAD??0)})"/>`;
   o+=[['N','North',0],['E','East',90],['S','South',180],['W','West',270]].map(x=>{const [X,Y]=spot({alt:0,az:x[2]},HEAD==null?173:172);return `<text x="${X}" y="${Y}" text-anchor="middle" dominant-baseline="central" font-size="17" font-weight="600" fill="var(--ink)">${HEAD==null?x[1]:x[0]}</text>`}).join('');
-  for(const b of BV){const h=hz(R(b.v));if(h.alt>0){const [x,y]=spot(h);o+=`<circle cx="${x}" cy="${y}" r="1.300" fill="#a5c4c4"/>`}}
+  for(const b of BV){const h=hz(R(b.v));if(h.alt>0){const [x,y]=spot(h);o+=`<circle cx="${x}" cy="${y}" r="1.300" fill="#94a5c9"/>`}}
   let lb='';
   for(const q in GD){const H=STR[q].map(z=>hz(R(z.v))),on=q===g,col=on?'var(--hot)':'var(--ink)';if(H[GD[q].m].alt<2)continue;
     o+=`<path d="${GD[q].l.filter(([a,b])=>H[a].alt>0&&H[b].alt>0).map(([a,b])=>`M${spot(H[a]).join(' ')}L${spot(H[b]).join(' ')}`).join('')}" stroke="${col}" stroke-width="${on?2.5:1.5}" fill="none" ${q==='canopus'?'stroke-dasharray="2 4"':''}/>`;
     H.forEach((h,i)=>{if(h.alt>0){const [x,y]=spot(h);o+=`<circle cx="${x}" cy="${y}" r="${on?3:2.2}" fill="${col}"/>`}});
     const V=H.filter(h=>h.alt>0).map(h=>spot(h).map(Number)),x=V.reduce((s,z)=>s+z[0],0)/V.length,yt=Math.min(...V.map(z=>z[1])),yb=Math.max(...V.map(z=>z[1])),nm=GD[q].n.split(',')[0],cn=q==='canopus'?spot(H[0]).map(Number):0,w=nm.length*4+4;
-    lb+=`<text x="${Math.max(-196+w,Math.min(196-w,cn?cn[0]:x)).toFixed(1)}" y="${(cn?cn[1]+18:yt<-112?yb+18:yt-9).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="${on?600:400}" fill="${col}" stroke="#17505a" stroke-width="4" paint-order="stroke" stroke-linejoin="round">${nm}</text>`}
+    lb+=`<text x="${Math.max(-196+w,Math.min(196-w,cn?cn[0]:x)).toFixed(1)}" y="${(cn?cn[1]+18:yt<-112?yb+18:yt-9).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="${on?600:400}" fill="${col}" stroke="#111a30" stroke-width="4" paint-order="stroke" stroke-linejoin="round">${nm}</text>`}
   o+=lb;if(HEAD!=null)o+='<path d="M0-152L-11-134H11Z" fill="var(--ink)"/>';
   $('sm').innerHTML=o;$('smt').textContent='The guide stars at '+clock(t)+'.';
   $('scb').hidden=$('cb').hidden;$('scb').textContent=$('cb').textContent;
@@ -581,7 +581,7 @@ const room=()=>{
   fit('when',['Now, Wed, 30 Dec 2026, 10:00 pm']);
   fit('sw',['Almost straight overhead, 88° up, slightly to the north-west.','Partway up in the north-west, 44° above the horizon.','Not in the sky. It rises at 10:00 pm in the north-east.']);
   fit('sh',['A fist held at arm’s length covers about 10° of sky, so look 7 fists up from the horizon. It is still climbing.','The dotted line shows the path it will take.']);
-  fit('stn',['Orange dashes show where to look. A fist at arm’s length covers about 10° of sky.','It is light outside now, so stars cannot be seen yet. The picture shows 10:00 pm.']);
+  fit('stn',['Blue dashes show where to look. A fist at arm’s length covers about 10° of sky.','It is light outside now, so stars cannot be seen yet. The picture shows 10:00 pm.']);
 };
 // If anything above a button still changes height, scroll by the same amount so the button stays under the finger
 let held=null;
