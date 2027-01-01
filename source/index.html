@@ -26,7 +26,7 @@ button{min-height:44px;min-width:44px;padding:0 16px;border:0;border-radius:22px
 header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 header h1{font-size:24px}header{align-items:center!important}#hj{line-height:1.35}@media(min-width:480px){#hj{text-align:right}}#hij{display:block;font-weight:600}#mag{font-size:14px}
 header h1{margin-right:auto}#pb{display:flex;align-items:center;gap:6px;padding:0 16px 0 12px;font-size:15px}#pb svg{width:20px;height:20px;fill:none;stroke:var(--hot);stroke-width:2}@media(max-width:479px){#hj{width:100%}}
-#pp{background:var(--mid);border-radius:14px;padding:16px;margin-top:14px;max-width:520px;margin-left:auto}#pp h2{font-size:22px}#pp p{font-size:15px}#pp .row{margin:14px 0 12px}#pp .on{background:var(--hot);color:#04102b;font-weight:600}#pc{margin-top:12px}#pr{background:#1d3566;border-radius:12px;padding:14px;margin-bottom:12px}#pr b{font-weight:600}#pr button{margin-top:10px;background:var(--hot);color:#04102b;font-weight:600}
+.pbox{background:var(--mid);border-radius:14px;padding:16px;margin-top:14px;max-width:520px;margin-left:auto}.pbox h2{font-size:22px}.pbox p,#pd{font-size:15px}.pbox .row{margin:14px 0 12px}#pd{margin:10px 0 0;padding-left:20px}#pd li{margin-top:6px}.pbox .on{background:var(--hot);color:#04102b;font-weight:600}#pc{margin-top:12px}#pr{background:#1d3566;border-radius:12px;padding:14px;margin-bottom:12px}#pr b{font-weight:600}#pr button{margin-top:10px;background:var(--hot);color:#04102b;font-weight:600}
 #wheel{width:100%;max-width:520px;margin:auto;display:block;touch-action:manipulation}
 #wheel .dot{cursor:pointer}
 #top .in{grid-template-areas:"w" "d" "p"}#wheel{grid-area:w}#disc{grid-area:d;font-size:15px;line-height:1.5;background:var(--deep);border-radius:14px;padding:14px 16px}
@@ -46,7 +46,8 @@ input[type=date]{height:44px;border:0;border-radius:22px;background:var(--mid);p
 @media(min-width:820px){#top .in{grid-template-columns:1.1fr 1fr;grid-template-areas:"w p" "d d"}}
 </style>
 <div class="band" id="hd"><div class="in"><header><h1>Moon &amp; Hijri</h1><button id="pb" aria-expanded="false" aria-controls="pp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c4.500-5 7-8.300 7-11.500a7 7 0 0 0-14 0C5 12.700 7.500 16 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span id="pl">Malé</span></button><div id="hj"><span id="hij"></span><small class="soft" id="mag"></small></div></header>
-<div id="pp" hidden><h2>Your location</h2><p id="ps" aria-live="polite"></p><div class="row"><button id="pg">Use my location</button><button id="pm">Use Malé</button></div>
+<div id="pa" class="pbox" hidden><h2>Use your location?</h2><p>Get Maghrib, the moon and the stars for where you are. Tap Allow location, then tap Allow when your phone asks.</p><div class="row"><button id="pay" class="on">Allow location</button><button id="pan">Keep Malé</button></div><p class="soft">It stays on this phone and is never sent to us or anyone else.</p></div>
+<div id="pp" class="pbox" hidden><h2>Your location</h2><p id="ps" aria-live="polite"></p><ol id="pd" hidden></ol><div class="row"><button id="pg">Use my location</button><button id="pm">Use Malé</button></div>
 <div id="pr" hidden><p><b>Check your Hijri date.</b> Countries can start a month on different days. If your date is different from this app, adjust it in the Calendar tab.</p><button id="ph">Check the date</button></div>
 <p class="soft">Used for Maghrib, the moon, stars and eclipses where you are. It stays on this phone and is never sent to us or anyone else. Your phone will ask for permission.</p><button id="pc">Close</button></div></div></div>
 <section class="band" id="top" data-tab="moon"><div class="in">
@@ -640,22 +641,33 @@ const words=()=>{for(const e of document.querySelectorAll('.pn'))e.textContent=p
   if(PLACE){const q=(v,a,b)=>Math.abs(v).toFixed(2)+'° '+(v<0?b:a);t=(NAME?'Now using your location in '+pn():'Now using your location')+': '+q(PLACE.lat,'N','S')+', '+q(PLACE.lon,'E','W')+'.';
     if(PLACE.tz!==ZONE())t='Your phone’s time zone has changed since your location was saved. If you have travelled, tap Update.';
     else if(!sunset(civil(Date.now())))t+=' The sun does not rise and set here today, so a new night is counted from 6 pm by the sun. Follow your local mosque for prayer and fasting.'}
-  $('ps').textContent=t;$('pr').hidden=inMV()};
+  $('ps').textContent=t;$('pd').hidden=true;$('pr').hidden=inMV()};
+// a browser never asks twice after a no, so show how to turn location back on
+const blocked=()=>{const u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||/Mac/.test(u)&&navigator.maxTouchPoints>1;
+  $('ps').textContent='Location is blocked on this phone, so the app is still using '+pn()+'. To allow it:';
+  $('pd').innerHTML=(ios?['Open your iPhone’s <b>Settings</b> app.','Tap <b>Privacy &amp; Security</b>, then <b>Location Services</b>, and turn it on.','Tap <b>Safari Websites</b> in the list and choose <b>While Using the App</b>.','Close this app fully, open it again and tap <b>Use my location</b>.','Still blocked? In Settings, go to <b>Apps</b>, <b>Safari</b>, <b>Location</b> and choose <b>Ask</b>.']
+    :['Turn on <b>Location</b> in your phone’s settings.','Open Chrome, tap <b>⋮</b>, then <b>Settings</b>, <b>Site settings</b>, <b>Location</b>.','If this site is under Blocked, tap it and choose <b>Allow</b>.','Open this app again and tap <b>Use my location</b>.']).map(x=>`<li>${x}</li>`).join('');
+  $('pd').hidden=false};
 const place=p=>{setPlace(p);try{p?localStorage.setItem(PK,JSON.stringify(p)):localStorage.removeItem(PK)}catch(e){}
   ringKey=shown=evKey='';WN={k:''};ecDone=false;setStarts(NEWS?.starts);if(NEWS)news(NEWS);words();draw();if(tab==='sky')eclipses();room()};
 const locate=quiet=>{
   if(window.claude){$('ps').textContent='Your location works in the website version of this app. This version uses Malé.';return}
   if(!navigator.geolocation){$('ps').textContent='This browser cannot share your location.';return}
-  if(!quiet){$('pg').disabled=true;$('ps').textContent='Finding your location…'}
+  if(!quiet){$('pd').hidden=true;$('pg').disabled=true;$('ps').textContent='Finding your location…'}
   navigator.geolocation.getCurrentPosition(g=>{$('pg').disabled=false;const n=v=>Math.round(v*100)/100,p={lat:n(g.coords.latitude),lon:n(g.coords.longitude),tz:ZONE()};
     if(quiet&&(!PLACE||PLACE.lat===p.lat&&PLACE.lon===p.lon&&PLACE.tz===p.tz))return;stop();place(p)},
-  e=>{$('pg').disabled=false;if(!quiet)$('ps').textContent=e.code===1?'Location was not allowed, so nothing has changed. To use it, allow location for this site in your phone’s settings, then try again.':'Your location could not be found. Check that location is turned on, then try again.'},{timeout:2e4,maximumAge:quiet?36e5:6e4})};
+  e=>{$('pg').disabled=false;if(quiet)return;if(e.code===1)blocked();else $('ps').textContent='Your location could not be found. Check that location is turned on, then try again.'},{timeout:2e4,maximumAge:quiet?36e5:6e4})};
 function start(d){
   if(d&&isFinite(d.T)&&d.live===false){T=d.T;live=false}
   let tb=d?.tab;try{tb??=sessionStorage.getItem('moon-hijri2-tab')}catch(e){}
   words();draw();show(tb);
   const panel=o=>{$('pp').hidden=!o;$('pb').setAttribute('aria-expanded',o);if(o)words()};
-  $('pb').onclick=()=>{const o=$('pp').hidden;panel(o);if(o)scrollTo(0,0)};$('pc').onclick=()=>panel(false);
+  // first time on the website: offer location. The phone's own question comes only after a tap.
+  const AK='moon-hijri2-asked',asked=()=>{$('pa').hidden=true;try{localStorage.setItem(AK,'1')}catch(e){}};
+  let was='1';try{was=localStorage.getItem(AK)}catch(e){}
+  if(!was&&!PLACE&&!window.claude&&navigator.geolocation)$('pa').hidden=false;
+  $('pan').onclick=asked;$('pay').onclick=()=>{asked();panel(true);locate()};
+  $('pb').onclick=()=>{if(!$('pa').hidden)asked();const o=$('pp').hidden;panel(o);if(o)scrollTo(0,0)};$('pc').onclick=()=>panel(false);
   $('ph').onclick=()=>{panel(false);show('calendar');$('adj').scrollIntoView({block:'center'})};
   $('pg').onclick=()=>locate();$('pm').onclick=()=>{stop();place(null)};
   // already allowed: pick up a new place by itself when the app opens
