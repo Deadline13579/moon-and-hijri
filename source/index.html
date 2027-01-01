@@ -26,7 +26,7 @@ button{min-height:44px;min-width:44px;padding:0 16px;border:0;border-radius:22px
 header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 header h1{font-size:24px}header{align-items:center!important}#hj{line-height:1.35}@media(min-width:480px){#hj{text-align:right}}#hij{display:block;font-weight:600}#mag{font-size:14px}
 header h1{margin-right:auto}#pb{display:flex;align-items:center;gap:6px;padding:0 16px 0 12px;font-size:15px}#pb svg{width:20px;height:20px;fill:none;stroke:var(--hot);stroke-width:2}@media(max-width:479px){#hj{width:100%}}
-#pp{background:var(--mid);border-radius:14px;padding:16px;margin-top:14px;max-width:520px;margin-left:auto}#pp h2{font-size:22px}#pp p{font-size:15px}#pp .row{margin:14px 0 12px}#pp .on{background:var(--hot);color:#04102b;font-weight:600}#pc{margin-top:12px}
+#pp{background:var(--mid);border-radius:14px;padding:16px;margin-top:14px;max-width:520px;margin-left:auto}#pp h2{font-size:22px}#pp p{font-size:15px}#pp .row{margin:14px 0 12px}#pp .on{background:var(--hot);color:#04102b;font-weight:600}#pc{margin-top:12px}#pr{background:#1d3566;border-radius:12px;padding:14px;margin-bottom:12px}#pr b{font-weight:600}#pr button{margin-top:10px;background:var(--hot);color:#04102b;font-weight:600}
 #wheel{width:100%;max-width:520px;margin:auto;display:block;touch-action:manipulation}
 #wheel .dot{cursor:pointer}
 #top .in{grid-template-areas:"w" "d" "p"}#wheel{grid-area:w}#disc{grid-area:d;font-size:15px;line-height:1.5;background:var(--deep);border-radius:14px;padding:14px 16px}
@@ -47,6 +47,7 @@ input[type=date]{height:44px;border:0;border-radius:22px;background:var(--mid);p
 </style>
 <div class="band" id="hd"><div class="in"><header><h1>Moon &amp; Hijri</h1><button id="pb" aria-expanded="false" aria-controls="pp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c4.500-5 7-8.300 7-11.500a7 7 0 0 0-14 0C5 12.700 7.500 16 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span id="pl">Malé</span></button><div id="hj"><span id="hij"></span><small class="soft" id="mag"></small></div></header>
 <div id="pp" hidden><h2>Your location</h2><p id="ps" aria-live="polite"></p><div class="row"><button id="pg">Use my location</button><button id="pm">Use Malé</button></div>
+<div id="pr" hidden><p><b>Check your Hijri date.</b> Countries can start a month on different days. If your date is different from this app, adjust it in the Calendar tab.</p><button id="ph">Check the date</button></div>
 <p class="soft">Used for Maghrib, the moon, stars and eclipses where you are. It stays on this phone and is never sent to us or anyone else. Your phone will ask for permission.</p><button id="pc">Close</button></div></div></div>
 <section class="band" id="top" data-tab="moon"><div class="in">
 <svg id="wheel" viewBox="-220 -220 440 440" role="img" aria-label="Ring of the nights of this Hijri month, with the moon in the middle"></svg>
@@ -202,7 +203,7 @@ blockquote{margin:16px 0 0;padding:16px;background:var(--mid);border-radius:12px
 
 <style>#note p{max-width:66ch;margin-top:12px}</style>
 <section class="band" id="note" data-tab="moon" style="background:var(--deep)"><div class="in"><h2>Good to know</h2>
-<p><b>Near the equator the moon looks tilted.</b> The drawing has the lit side on the right or left. In places like the Maldives, a crescent often looks more like a bowl or a boat. In the far south, such as Australia, the lit side is the opposite of the drawing.</p>
+<p><b>Near the equator the moon looks tilted.</b> The drawing has the lit side on the right or left. In places like the Maldives, a crescent often looks more like a bowl or a boat. If you use your location in the south of the world, such as Australia, the drawing is turned round to match.</p>
 <p><b>The dates are calculated.</b> Follow your local moon-sighting announcement for worship.</p>
 </div></section>
 
@@ -228,7 +229,7 @@ const HM=['Muharram','Safar','Rabi‘ al-Awwal','Rabi‘ al-Thani','Jumada al-Ul
 const mod=(a,n)=>((a%n)+n)%n;
 const ph=t=>A.MoonPhase(new Date(t));
 const name=p=>{const n=[[7,'New moon'],[83,'Waxing crescent'],[97,'First quarter'],[173,'Waxing gibbous'],[187,'Full moon'],[263,'Waning gibbous'],[277,'Last quarter'],[353,'Waning crescent'],[361,'New moon']];return n.find(x=>p<x[0])[1]};
-const lit=(p,r)=>{const w=p>180,q=w?360-p:p,c=Math.cos(q*Math.PI/180)*r;return `<path d="M0 ${-r}A${r} ${r} 0 0 1 0 ${r}A${Math.abs(c).toFixed(2)} ${r} 0 0 ${c>0?0:1} 0 ${-r}Z"${w?' transform="scale(-1 1)"':''}`};
+const lit=(p0,r)=>{const p=south()?360-p0:p0,w=p>180,q=w?360-p:p,c=Math.cos(q*Math.PI/180)*r;return `<path d="M0 ${-r}A${r} ${r} 0 0 1 0 ${r}A${Math.abs(c).toFixed(2)} ${r} 0 0 ${c>0?0:1} 0 ${-r}Z"${w?' transform="scale(-1 1)"':''}`};
 const mini=(p,r)=>`<circle r="${r}" fill="#28365a"/>${lit(p,r)} fill="var(--moon)"/>`;
 const icon=p=>`<svg viewBox="-13 -13 26 26" aria-hidden="true">${mini(p,12)}</svg>`;
 const pt=(deg,r)=>{const a=(180+deg)*Math.PI/180;return[(r*Math.cos(a)).toFixed(1),(-r*Math.sin(a)).toFixed(1)]};
@@ -243,12 +244,28 @@ const HL=[...'5d4ada55aaab595749764baa5b52b6a56e4db25b52b6a5ad2ae92f49764b6a56ac
 // Time zone: Maldives for Malé, the phone's own for its location.
 const PK='moon-hijri2-place',ZONE=()=>Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
 let PLACE=null,OBS=null,TZ='Indian/Maldives',SS={},FF={},OF={},ZF=null;const BASE=17785;
-const setPlace=p=>{PLACE=p;TZ=p?p.tz:'Indian/Maldives';OBS=A&&new A.Observer(p?p.lat:4.175,p?p.lon:73.509,0);SS={};FF={};OF={};
+// Names for places in Maldives, worked out on the phone. Atoll outlines in hundredths of a degree: [latitude, longitude - 70, ...].
+// From Maldives administrative boundaries, Government of Maldives and OCHA, CC BY 3.0 IGO, simplified.
+const AT={"Gaafu Dhaalu":[[58,304,55,299,48,298,43,300,39,300,37,302,30,302,25,310,21,313,17,322,24,336,26,343,30,348,34,355]],"Dhaalu":[[266,288,266,293,271,300,274,302,283,303,293,303,297,303,300,301,301,300,301,297,299,288,290,282,284,283,279,282,272,283,267,285]],"Faafu":[[305,290,305,295,310,302,314,304,320,305,323,304,329,300,332,295,333,292,332,287,331,283,327,280,320,281,314,285,312,285,308,283,305,286]],"Thaa":[[216,305,216,308,220,315,232,333,237,338,244,337,247,334,252,332,251,325,254,318,256,313,256,304,252,294,246,288,242,288,237,289,234,289,222,293,219,296,217,298]],"Haa Dhaalu":[[650,306,655,306,667,309,668,311,672,314,673,316,680,320,680,293,677,294,673,290,664,287,660,287,656,286,655,288,653,288,649,288,648,286,643,287,642,288,650,296],[641,273,643,272,645,270,642,263,631,256,626,255,622,255,619,257,619,260,623,263,627,264,636,269,638,271]],"Raa":[[558,306,578,302,582,300,588,300,592,297,591,293,577,285,574,284,566,283,552,278,550,282,543,285,539,286,535,285,533,286,535,293,542,304,546,305],[597,296,598,294,598,293,596,294,596,296]],"Baa":[[522,320,526,319,527,315,529,313,528,293,529,286,525,285,516,284,514,282,511,281,507,282,505,281,501,283,499,286,500,294,505,304,518,316],[532,310,537,307,538,304,531,289,530,289,529,291,529,301,529,307],[487,301,488,301,489,298,489,291,488,286,485,285,482,286,481,290,484,299]],"Haa Alifu":[[680,320,684,325,696,322,697,321,694,315,693,311,686,306,685,300,687,296,683,293,681,293],[700,301,706,298,707,295,711,290,710,285,708,280,706,279,704,280,702,282,698,288,692,292,691,295,692,297]],"Shaviyani":[[642,288,639,288,637,290,634,295,631,297,623,299,617,299,613,302,605,303,600,309,596,311,596,321,601,331,606,330,619,331,625,326,633,324,636,321,641,309,646,306,650,306,650,296]],"Laamu":[[178,335,178,338,181,344,181,349,186,353,193,356,205,354,209,356,213,359,214,358,213,356,206,341,198,327,194,324,189,323,185,325,180,329]],"Addu":[[-71,316,-70,318,-66,322,-61,323,-58,324,-57,321,-60,316,-61,312,-58,309,-59,307,-69,312]],"Gaafu Alifu":[[34,355,39,359,45,359,50,358,58,353,65,346,78,345,86,342,92,337,93,332,93,328,87,317,84,317,76,324,73,324,68,317,67,314,66,311,58,304]],"Vaavu":[[345,377,351,374,345,360,346,357,355,352,359,351,364,351,367,350,368,346,368,339,360,332,352,328,347,327,342,337,332,344,331,345,330,349,335,354,337,374,340,376],[326,348,328,345,329,341,327,339,324,339,322,341,322,344,324,347]],"Noonu":[[596,311,587,314,584,313,580,315,565,327,564,330,563,333,565,338,567,341,577,343,583,349,588,348,593,343,597,341,598,334,601,331,596,321]],"Meemu":[[274,340,276,343,281,345,284,350,284,356,286,358,291,359,299,363,305,364,309,366,311,365,311,360,318,347,318,339,316,337,280,336,275,337]],"Lhaviyani":[[524,352,529,365,534,366,540,366,543,364,550,352,553,352,555,350,556,348,556,346,550,341,547,337,537,333,537,339,534,345,529,349,525,351]],"Kaafu":[[445,373,448,371,460,359,467,355,470,352,471,349,470,345,464,339,458,337,446,336,433,333,426,335,421,338,418,341,417,352,417,353,419,355,427,356,435,363,438,368],[405,355,412,353,413,344,411,340,406,337,400,335,392,335,387,335,381,338,381,341,382,345,384,346,389,347,401,353],[474,351,478,348,479,342,477,339,474,337,472,338,471,341,473,349],[496,348,498,346,497,344,496,344,495,346]],"Alifu Alifu":[[390,297,403,297,413,294,415,295,420,290,424,287,428,284,429,279,429,277,427,276,423,273,415,273,409,271,391,271],[430,302,434,301,433,297,431,294,429,294,426,297,427,301],[443,293,443,291,441,290,441,292]],"Alifu Dhaalu":[[391,271,388,270,384,271,379,270,369,270,366,269,360,272,356,271,352,272,349,274,349,277,347,281,347,286,349,290,354,295,365,298,373,299,390,297]]};
+const atoll=(la,lo)=>{
+  if(la>4.16&&la<4.25&&lo>73.48&&lo<73.56)return 'Malé';
+  if(Math.hypot(la+.299,lo-73.424)<.06)return 'Fuvahmulah';
+  const y=la*100,x=(lo-70)*100;let best=12,nm='';   // up to 12 hundredths of a degree (about 13 km) outside an atoll still counts
+  for(const n in AT)for(const q of AT[n]){let inn=false,d=1e9;
+    for(let i=0,j=q.length-2;i<q.length;j=i,i+=2){const a=q[i],b=q[i+1],c=q[j],e=q[j+1];
+      if(a>y!==c>y&&x<(e-b)*(y-a)/(c-a)+b)inn=!inn;
+      const k=Math.max(0,Math.min(1,((y-a)*(c-a)+(x-b)*(e-b))/((c-a)**2+(e-b)**2||1)));d=Math.min(d,Math.hypot(y-a-k*(c-a),x-b-k*(e-b)))}
+    if(inn)d=0;if(d<best){best=d;nm=n}}
+  return nm};
+let NAME='';
+const setPlace=p=>{PLACE=p;NAME=p?atoll(p.lat,p.lon):'';TZ=p?p.tz:'Indian/Maldives';OBS=A&&new A.Observer(p?p.lat:4.175,p?p.lon:73.509,0);SS={};FF={};OF={};
   ZF=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'})};
 try{const p=JSON.parse(localStorage.getItem(PK));if(p&&Math.abs(p.lat)<=90&&Math.abs(p.lon)<=180&&typeof p.tz==='string')setPlace({lat:+p.lat,lon:+p.lon,tz:p.tz})}catch(e){}
 if(!ZF)setPlace(null);
 const inMV=()=>!PLACE||PLACE.lat>-1.2&&PLACE.lat<7.6&&PLACE.lon>72&&PLACE.lon<74.5;
-const pn=()=>PLACE?'your location':'Malé';
+const pn=()=>!PLACE?'Malé':!NAME?'your location':AT[NAME]&&NAME!=='Addu'?NAME+' Atoll':NAME;
+// south of the equator the moon is seen the other way up, so its drawing is turned round
+const south=()=>!!PLACE&&PLACE.lat<-10;
 // minutes ahead of UTC, in milliseconds, at a given time
 const off=t=>{const k=Math.floor(t/9e5);return OF[k]??=(()=>{const q={};for(const x of ZF.formatToParts(k*9e5))q[x.type]=+x.value;return Date.UTC(q.year,q.month-1,q.day,q.hour,q.minute)-k*9e5})()};
 const civil=t=>Math.floor((t+off(t))/D);
@@ -274,7 +291,7 @@ const lab=t=>{const h=hij(t);return h?(night(t)?'Night of ':'Day of ')+h.day+' '
 let ringKey='';
 // Ring of the month: night 1 at the top, clockwise. f is the place on the ring, counted in nights.
 function wheel(p,smooth){
-  const h=hij(T),maria='<path d="M-44-34C-26-54-4-46-6-28S-30-8-40-12-56-20-44-34ZM8-40C22-50 38-40 34-26S10-18 6-26 0-34 8-40ZM30-12C46-18 56-4 48 8S28 10 24 2 22-8 30-12ZM-50 2C-36-6-18 4-20 20S-42 36-52 24-58 8-50 2Z"/><circle cx="6" cy="50" r="6"/><circle cx="20" cy="34" r="4"/><circle cx="-8" cy="32" r="3.5"/><circle cx="58" cy="-24" r="5"/>';
+  const h=hij(T),maria=`<g${south()?' transform="rotate(180)"':''}>`+'<path d="M-44-34C-26-54-4-46-6-28S-30-8-40-12-56-20-44-34ZM8-40C22-50 38-40 34-26S10-18 6-26 0-34 8-40ZM30-12C46-18 56-4 48 8S28 10 24 2 22-8 30-12ZM-50 2C-36-6-18 4-20 20S-42 36-52 24-58 8-50 2Z"/><circle cx="6" cy="50" r="6"/><circle cx="20" cy="34" r="4"/><circle cx="-8" cy="32" r="3.5"/><circle cx="58" cy="-24" r="5"/></g>';
   const len=h?mlen(h.m):30,at=(i,r)=>{const a=(i/len*360-90)*Math.PI/180;return[(r*Math.cos(a)).toFixed(2),(r*Math.sin(a)).toFixed(2)]},key=h?h.m+','+adj+','+ST[h.m]:'none';
   if(key!==ringKey){ringKey=key;let s='<circle r="216" fill="var(--mid)"/>';
     const [a,b]=at(11.5,216),[c,d]=at(14.5,216);s+=`<path d="M0 0L${a} ${b}A216 216 0 0 1 ${c} ${d}Z" fill="#1d3566"/><circle r="140" fill="var(--deep)"/>`;
@@ -616,14 +633,14 @@ const setAdj=n=>{adj=Math.max(-2,Math.min(2,n));try{localStorage.setItem('moon-h
 const shift=k=>{const h=hij(T);if(!h)return;const m=h.m+k;if(m<0||m>479)return;go(maghrib(mstart(m)+Math.min(h.day,mlen(m))-2)+108e5)};
 // Location: asked for only after a tap, rounded to about 1 km, kept in this browser and never sent anywhere.
 const words=()=>{for(const e of document.querySelectorAll('.pn'))e.textContent=pn();
-  $('pl').textContent=PLACE?'My location':'Malé';$('pg').className=PLACE?'on':'';$('pm').className=PLACE?'':'on';$('pg').textContent=PLACE?'Update':'Use my location';
+  $('pl').textContent=PLACE?NAME||'My location':'Malé';$('pg').className=PLACE?'on':'';$('pm').className=PLACE?'':'on';$('pg').textContent=PLACE?'Update':'Use my location';
   $('tnn').textContent=inMV()?'':' In some countries a compass points well away from true north, so turn on true north in your compass settings if you can.';
   $('tsv').textContent=inMV()?'the Maldives Meteorological Service':'your local weather or marine service. Some seas have very small tides, and the strongest night can differ by a day or two';
   let t='Now using Malé. Times are in Maldives time.';
-  if(PLACE){const q=(v,a,b)=>Math.abs(v).toFixed(2)+'° '+(v<0?b:a);t='Now using your location: '+q(PLACE.lat,'N','S')+', '+q(PLACE.lon,'E','W')+'.';
+  if(PLACE){const q=(v,a,b)=>Math.abs(v).toFixed(2)+'° '+(v<0?b:a);t=(NAME?'Now using your location in '+pn():'Now using your location')+': '+q(PLACE.lat,'N','S')+', '+q(PLACE.lon,'E','W')+'.';
     if(PLACE.tz!==ZONE())t='Your phone’s time zone has changed since your location was saved. If you have travelled, tap Update.';
     else if(!sunset(civil(Date.now())))t+=' The sun does not rise and set here today, so a new night is counted from 6 pm by the sun. Follow your local mosque for prayer and fasting.'}
-  $('ps').textContent=t};
+  $('ps').textContent=t;$('pr').hidden=inMV()};
 const place=p=>{setPlace(p);try{p?localStorage.setItem(PK,JSON.stringify(p)):localStorage.removeItem(PK)}catch(e){}
   ringKey=shown=evKey='';WN={k:''};ecDone=false;setStarts(NEWS?.starts);if(NEWS)news(NEWS);words();draw();if(tab==='sky')eclipses();room()};
 const locate=quiet=>{
@@ -639,6 +656,7 @@ function start(d){
   words();draw();show(tb);
   const panel=o=>{$('pp').hidden=!o;$('pb').setAttribute('aria-expanded',o);if(o)words()};
   $('pb').onclick=()=>{const o=$('pp').hidden;panel(o);if(o)scrollTo(0,0)};$('pc').onclick=()=>panel(false);
+  $('ph').onclick=()=>{panel(false);show('calendar');$('adj').scrollIntoView({block:'center'})};
   $('pg').onclick=()=>locate();$('pm').onclick=()=>{stop();place(null)};
   // already allowed: pick up a new place by itself when the app opens
   if(PLACE&&!window.claude)navigator.permissions?.query({name:'geolocation'}).then(x=>x.state==='granted'&&locate(true)).catch(()=>{});
