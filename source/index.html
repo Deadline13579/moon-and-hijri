@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Moon &amp; Hijri</title>
-<meta name="claude:search" content="A moon tracker in five tabs. Moon shows the phase and a ring of the nights of the Hijri month. Sky shows where the moon is over Malé, with a compass and the next eclipses. Stars teaches finding north, south, east and west from Malé. Calendar is a Hijri month calendar with white days and countdowns to special Islamic months and days, each with its meaning and numbered hadith. Tides estimates tide strength each night. New days begin at Maghrib. Black and blue night look.">
+<meta name="claude:search" content="A moon tracker in five tabs. Moon shows the phase and a ring of the nights of the Hijri month. Sky shows where the moon is over Malé or your own location, with a compass and the next eclipses. Stars teaches finding north, south, east and west. Calendar is a Hijri month calendar with white days and countdowns to special Islamic months and days, each with its meaning and numbered hadith. Tides estimates tide strength each night. New days begin at Maghrib. Black and blue night look.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600&family=Reem+Kufi:wght@500;600&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#000000;--deep:#070a12;--mid:#111a30;--ink:#f2f5fb;--soft:#a7b2ca;--hot:#6ea0ff;--moon:#eceff6}
@@ -25,6 +25,8 @@ button{min-height:44px;min-width:44px;padding:0 16px;border:0;border-radius:22px
 #top .in{display:grid;gap:14px 40px;align-items:center}
 header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 header h1{font-size:24px}header{align-items:center!important}#hj{line-height:1.35}@media(min-width:480px){#hj{text-align:right}}#hij{display:block;font-weight:600}#mag{font-size:14px}
+header h1{margin-right:auto}#pb{display:flex;align-items:center;gap:6px;padding:0 16px 0 12px;font-size:15px}#pb svg{width:20px;height:20px;fill:none;stroke:var(--hot);stroke-width:2}@media(max-width:479px){#hj{width:100%}}
+#pp{background:var(--mid);border-radius:14px;padding:16px;margin-top:14px;max-width:520px;margin-left:auto}#pp h2{font-size:22px}#pp p{font-size:15px}#pp .row{margin:14px 0 12px}#pp .on{background:var(--hot);color:#04102b;font-weight:600}#pc{margin-top:12px}
 #wheel{width:100%;max-width:520px;margin:auto;display:block;touch-action:manipulation}
 #wheel .dot{cursor:pointer}
 #top .in{grid-template-areas:"w" "d" "p"}#wheel{grid-area:w}#disc{grid-area:d;font-size:15px;line-height:1.5;background:var(--deep);border-radius:14px;padding:14px 16px}
@@ -43,7 +45,9 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--hot)}
 input[type=date]{height:44px;border:0;border-radius:22px;background:var(--mid);padding:0 14px;font-size:16px;-webkit-appearance:none;appearance:none}
 @media(min-width:820px){#top .in{grid-template-columns:1.1fr 1fr;grid-template-areas:"w p" "d d"}}
 </style>
-<div class="band" id="hd"><div class="in"><header><h1>Moon &amp; Hijri</h1><div id="hj"><span id="hij"></span><small class="soft" id="mag"></small></div></header></div></div>
+<div class="band" id="hd"><div class="in"><header><h1>Moon &amp; Hijri</h1><button id="pb" aria-expanded="false" aria-controls="pp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c4.500-5 7-8.300 7-11.500a7 7 0 0 0-14 0C5 12.700 7.500 16 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span id="pl">Malé</span></button><div id="hj"><span id="hij"></span><small class="soft" id="mag"></small></div></header>
+<div id="pp" hidden><h2>Your location</h2><p id="ps" aria-live="polite"></p><div class="row"><button id="pg">Use my location</button><button id="pm">Use Malé</button></div>
+<p class="soft">Used for Maghrib, the moon, stars and eclipses where you are. It stays on this phone and is never sent to us or anyone else. Your phone will ask for permission.</p><button id="pc">Close</button></div></div></div>
 <section class="band" id="top" data-tab="moon"><div class="in">
 <svg id="wheel" viewBox="-220 -220 440 440" role="img" aria-label="Ring of the nights of this Hijri month, with the moon in the middle"></svg>
 <aside id="disc"><details id="hw2" style="margin:0"><summary style="margin:0"><span class="c">New here? How the ring works</span><span class="o">Close</span></summary><div class="ex2">
@@ -85,10 +89,10 @@ input[type=date]{height:44px;border:0;border-radius:22px;background:var(--mid);p
 @media(min-width:820px){#sky .in{grid-template-columns:1fr 1fr}}
 </style>
 <section class="band" id="sky" data-tab="sky" hidden><div class="in">
-<svg id="dome" viewBox="-200 -200 400 400" role="img" aria-label="Map of the sky over Malé with the moon's position"></svg>
-<div><h2>The moon over Malé</h2><p id="sw"></p><p id="sh" class="soft"></p><div id="slot-sky"></div><p id="cn"></p>
+<svg id="dome" viewBox="-200 -200 400 400" role="img" aria-label="Map of the sky above you with the moon's position"></svg>
+<div><h2>The moon over <span class="pn">Malé</span></h2><p id="sw"></p><p id="sh" class="soft"></p><div id="slot-sky"></div><p id="cn"></p>
 <button id="cb" hidden>Start live compass</button><p id="cs" class="soft"></p><dl id="rs"></dl>
-<p class="soft" style="margin-top:16px;font-size:15px">Open your phone’s Compass app, hold the phone flat and turn until it shows the number above. A few degrees either way is fine. The edge of the circle is the horizon and the middle is straight above you.</p></div>
+<p class="soft" style="margin-top:16px;font-size:15px">Open your phone’s Compass app, hold the phone flat and turn until it shows the number above. A few degrees either way is fine. The edge of the circle is the horizon and the middle is straight above you.<span id="tnn"></span></p></div>
 </div></section>
 
 <style>
@@ -111,7 +115,7 @@ input[type=date]{height:44px;border:0;border-radius:22px;background:var(--mid);p
 <p class="k"><b>What the percentage means:</b> it compares how far the sea rises and falls each night. 100% is the strongest night of the month, and 50% means about half that rise and fall. It is not the depth or height of the water.</p>
 <p class="k">Each bar is one night of the Hijri month. Blue nights are strong, dark ones are weak, and the pale bar is the night you are viewing. Tap a bar to go to it.</p>
 <dl id="tn"></dl>
-<p class="k">Strong tides mean higher high tides, lower low tides and often faster currents. This is an estimate from the moon and sun only. It does not give tide times or heights, and wind and waves also change the sea. For swimming, diving, fishing or boat trips, check the Maldives Meteorological Service.</p>
+<p class="k">Strong tides mean higher high tides, lower low tides and often faster currents. This is an estimate from the moon and sun only. It does not give tide times or heights, and wind and waves also change the sea. For swimming, diving, fishing or boat trips, check <span id="tsv"></span>.</p>
 </div></section>
 
 <style>
@@ -147,7 +151,7 @@ input[type=date]{height:44px;border:0;border-radius:22px;background:var(--mid);p
 <div id="grid"></div>
 <p class="key soft">Each box is one Hijri day, starting with its night at Maghrib the evening before. It shows the moon on that night. The small date is the Gregorian date of the daytime that follows. The lighter boxes are the white days: the 13th, 14th and 15th.</p>
 <div id="adj"><span>Hijri date adjustment</span><button id="am" aria-label="One night earlier">−</button><output id="ao"></output><button id="ap" aria-label="One night later">+</button></div>
-<p class="key soft">A new night starts at Maghrib in Malé. Months follow the Umm al-Qura calendar, so if your local moon sighting differs, adjust it here.</p>
+<p class="key soft">A new night starts at Maghrib in <span class="pn">Malé</span>. Months follow the Umm al-Qura calendar, so if your local moon sighting differs, adjust it here.</p>
 </div></section>
 <section class="band" data-tab="moon"><div class="in"><h2>Next phases</h2><div id="phs"></div></div></section>
 
@@ -183,22 +187,22 @@ blockquote{margin:16px 0 0;padding:16px;background:var(--mid);border-radius:12px
 <svg id="fv" viewBox="0 0 360 330" role="img" aria-label="The chosen stars above the horizon, with a dashed line to the direction they show"></svg>
 <div class="row" style="margin-top:14px"><button id="hp">− 1 hour</button><button id="hw">Now</button><button id="hn">+ 1 hour</button></div><h3 id="sh3"></h3><p id="sf"></p><ol id="so"></ol><p id="sx" class="soft"></p><button id="sgo"></button>
 <button id="scb" hidden>Start live compass</button><p id="scs" class="soft"></p></div>
-<div><h2>Choose your stars</h2><p class="soft">Six guides that work well from Maldives.</p><div id="sl"></div></div>
-<div><h2>The whole sky</h2><p class="soft" id="smt"></p><svg id="sm" viewBox="-200 -200 400 400" role="img" aria-label="Map of the guide stars over Malé"></svg>
+<div><h2>Choose your stars</h2><p class="soft" id="sgn"></p><div id="sl"></div></div>
+<div><h2>The whole sky</h2><p class="soft" id="smt"></p><svg id="sm" viewBox="-200 -200 400 400" role="img" aria-label="Map of the guide stars above you"></svg>
 <p class="soft" style="font-size:15px">The edge of the circle is the horizon and the middle is straight above you. The directions match the ground around you, so the star shapes look flipped here. The picture above shows them as you will see them.</p><div id="slot-stars"></div></div>
 <div class="sq"><blockquote style="margin-top:0"><p lang="ar" dir="rtl">وَهُوَ الَّذِي جَعَلَ لَكُمُ النُّجُومَ لِتَهْتَدُوا بِهَا فِي ظُلُمَاتِ الْبَرِّ وَالْبَحْرِ</p><p>It is He who made the stars for you, so that you may find your way by them in the darkness of land and sea.</p><cite><b>Qur’an, al-An‘am 6:97</b></cite></blockquote>
 <p style="margin-top:16px">Qatadah, an early scholar, said the stars were created for three things: to beautify the sky, to be thrown at the devils, and as signs to find the way by. Whoever claims more than that about them is mistaken. <b>Sahih al-Bukhari, Book of the Beginning of Creation, chapter on the stars</b></p>
-<p class="soft">These directions are worked out for Malé and suit all of Maldives. Clouds, haze and bright lights can hide stars. At sea, use the stars only as a backup and carry a compass and GPS.</p></div>
+<p class="soft">These directions are worked out for <span class="pn">Malé</span>. Clouds, haze and bright lights can hide stars. At sea, use the stars only as a backup and carry a compass and GPS.</p></div>
 </div></section>
 
 <section class="band" id="ecl" data-tab="sky" hidden><div class="in"><h2>Next eclipses</h2>
-<p style="color:#c6cfe2">Times are for Malé.</p><ul id="ec"></ul>
+<p style="color:#c6cfe2">Times are for <span class="pn">Malé</span>.</p><ul id="ec"></ul>
 <div id="eh"></div>
 <p class="fine" style="color:#c6cfe2"><b>Protect your eyes.</b> Never look at a solar eclipse without certified eclipse glasses, even when most of the sun is covered. A lunar eclipse is safe to watch.</p></div></section>
 
 <style>#note p{max-width:66ch;margin-top:12px}</style>
 <section class="band" id="note" data-tab="moon" style="background:var(--deep)"><div class="in"><h2>Good to know</h2>
-<p><b>Near the equator the moon looks tilted.</b> The drawing has the lit side on the right or left. In places like the Maldives, a crescent often looks more like a bowl or a boat.</p>
+<p><b>Near the equator the moon looks tilted.</b> The drawing has the lit side on the right or left. In places like the Maldives, a crescent often looks more like a bowl or a boat. In the far south, such as Australia, the lit side is the opposite of the drawing.</p>
 <p><b>The dates are calculated.</b> Follow your local moon-sighting announcement for worship.</p>
 </div></section>
 
@@ -228,26 +232,43 @@ const lit=(p,r)=>{const w=p>180,q=w?360-p:p,c=Math.cos(q*Math.PI/180)*r;return `
 const mini=(p,r)=>`<circle r="${r}" fill="#28365a"/>${lit(p,r)} fill="var(--moon)"/>`;
 const icon=p=>`<svg viewBox="-13 -13 26 26" aria-hidden="true">${mini(p,12)}</svg>`;
 const pt=(deg,r)=>{const a=(180+deg)*Math.PI/180;return[(r*Math.cos(a)).toFixed(1),(-r*Math.sin(a)).toFixed(1)]};
-const f=(t,o)=>new Date(t).toLocaleString('en-GB',o);
+const f=(t,o)=>new Date(t).toLocaleString('en-GB',{timeZone:TZ,...o});
 const day={weekday:'short',day:'numeric',month:'short'},tm={hour:'numeric',minute:'2-digit',hour12:true};
-const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const iso=t=>new Date(civil(t)*D).toISOString().slice(0,10);
 let T=Date.now(),live=true,adj=0,timer=0,shown='';
 try{adj=Math.max(-2,Math.min(2,+localStorage.getItem('moon-hijri2-adj')||0))}catch(e){}
 // Umm al-Qura month lengths, 1440 to 1479 AH: one bit per month, 1 = 30 days, 0 = 29. First day is 17785 days after 1 Jan 1970.
 const HL=[...'5d4ada55aaab595749764baa5b52b6a56e4db25b52b6a5ad2ae92f49764b6a56acad655d49da4dd16d955aa5b52da95b4ad5956ca6e4aea4f52b6956'].flatMap(x=>[8,4,2,1].map(k=>parseInt(x,16)&k?30:29));
-// A new Hijri day is a new night, starting at Maghrib. Maghrib here is sunset in Male', Maldives (UTC+5)
-// plus 2 minutes, which matches the local prayer times (6:05 pm on 27 Dec 2026).
-const MALE=A&&new A.Observer(4.175,73.509,0),SS={},FF={},BASE=17785;
-const civil=t=>Math.floor((t+18e6)/D);
-const maghrib=n=>SS[n]??=+A.SearchRiseSet('Sun',MALE,-1,new Date(n*D-18e6+D/2),1).date+12e4;
-const dawn=n=>FF[n]??=+A.SearchAltitude('Sun',MALE,1,new Date(n*D-18e6),1,-18).date;
+// The place everything is worked out for: Malé, or the phone's own location, which is kept only on the phone.
+// Time zone: Maldives for Malé, the phone's own for its location.
+const PK='moon-hijri2-place',ZONE=()=>Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
+let PLACE=null,OBS=null,TZ='Indian/Maldives',SS={},FF={},OF={},ZF=null;const BASE=17785;
+const setPlace=p=>{PLACE=p;TZ=p?p.tz:'Indian/Maldives';OBS=A&&new A.Observer(p?p.lat:4.175,p?p.lon:73.509,0);SS={};FF={};OF={};
+  ZF=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'})};
+try{const p=JSON.parse(localStorage.getItem(PK));if(p&&Math.abs(p.lat)<=90&&Math.abs(p.lon)<=180&&typeof p.tz==='string')setPlace({lat:+p.lat,lon:+p.lon,tz:p.tz})}catch(e){}
+if(!ZF)setPlace(null);
+const inMV=()=>!PLACE||PLACE.lat>-1.2&&PLACE.lat<7.6&&PLACE.lon>72&&PLACE.lon<74.5;
+const pn=()=>PLACE?'your location':'Malé';
+// minutes ahead of UTC, in milliseconds, at a given time
+const off=t=>{const k=Math.floor(t/9e5);return OF[k]??=(()=>{const q={};for(const x of ZF.formatToParts(k*9e5))q[x.type]=+x.value;return Date.UTC(q.year,q.month-1,q.day,q.hour,q.minute)-k*9e5})()};
+const civil=t=>Math.floor((t+off(t))/D);
+// the sun's highest point on civil day n, near enough for starting a search
+const noon=n=>{const c=n*D+D/2,w=c-off(c-off(c)),x=c-(PLACE?PLACE.lon:73.509)/360*D;return x+D*Math.round((w-x)/D)};
+// A new Hijri day is a new night, starting at Maghrib: sunset plus 2 minutes, which matches the
+// local prayer times in Malé (6:05 pm on 27 Dec 2026). Where the sun does not set or rise, 6 pm by the sun is used.
+const sunset=n=>A.SearchRiseSet('Sun',OBS,-1,new Date(noon(n)),.6);
+const maghrib=n=>SS[n]??=(x=>x?+x.date+12e4:noon(n)+D/4)(sunset(n));
+// the end of the night; where the sky never gets fully dark, halfway from Maghrib to sunrise
+const dawn=n=>FF[n]??=(x=>{if(x)return +x.date;const u=A.SearchRiseSet('Sun',OBS,1,new Date(noon(n)-D/2),.6);return(maghrib(n-1)+(u?+u.date:noon(n)-D/4))/2})(A.SearchAltitude('Sun',OBS,1,new Date(noon(n)-D/2),.5,-18));
+// the civil day whose daytime belongs to the night or day at time t
+const nix=t=>{const c=civil(t);return t>=maghrib(c)?c+1:t<maghrib(c-1)?c-1:c};
 // Official month starts from the live document replace the calculated ones: {"1448-08":"2027-01-09"} is the first daytime.
 let ST=[];
-const setStarts=o=>{let n=BASE;ST=[n];for(const l of HL)ST.push(n+=l);for(const [k,v] of Object.entries(o||{})){const a=/^(\d{4})-(\d\d)$/.exec(k),d=Date.parse(v+'T00:00:00Z')/D,i=a?(a[1]-1440)*12+ +a[2]-1:-1;if(i>=0&&i<480&&Math.abs(d-ST[i])<=2)ST[i]=d}};
+const setStarts=o=>{let n=BASE;ST=[n];for(const l of HL)ST.push(n+=l);for(const [k,v] of Object.entries(inMV()&&o||{})){const a=/^(\d{4})-(\d\d)$/.exec(k),d=Date.parse(v+'T00:00:00Z')/D,i=a?(a[1]-1440)*12+ +a[2]-1:-1;if(i>=0&&i<480&&Math.abs(d-ST[i])<=2)ST[i]=d}};
 setStarts();
 const mstart=m=>ST[m]-adj,mlen=m=>ST[m+1]-ST[m];
-const hij=t=>{const c=civil(t),n=c+(t>=maghrib(c)?1:0)+adj;if(n<ST[0]||n>=ST[480])return null;let m=Math.min(479,Math.floor((n-ST[0])/29.53)+2);while(ST[m]>n)m--;return{day:n-ST[m]+1,month:m%12+1,year:1440+Math.floor(m/12),m}};
-const night=t=>{const c=civil(t);return t>=maghrib(c)||t<dawn(c)};
+const hij=t=>{const n=nix(t)+adj;if(n<ST[0]||n>=ST[480])return null;let m=Math.min(479,Math.floor((n-ST[0])/29.53)+2);while(ST[m]>n)m--;return{day:n-ST[m]+1,month:m%12+1,year:1440+Math.floor(m/12),m}};
+const night=t=>t<dawn(nix(t));
 const lab=t=>{const h=hij(t);return h?(night(t)?'Night of ':'Day of ')+h.day+' '+HM[h.month-1]:f(t,day)};
 
 let ringKey='';
@@ -265,7 +286,6 @@ function wheel(p,smooth){
     const on=String(h.day-1);for(const e of $('wheel').querySelectorAll('text[data-i]')){const q=e.dataset.i===on;if(q!==(e.getAttribute('font-weight')==='600')){e.setAttribute('font-weight',q?600:400);e.setAttribute('fill',q?'var(--hot)':'var(--ink)')}}}
   $('rb').innerHTML=`<defs><radialGradient id="mg" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#e2d2ab"/></radialGradient><clipPath id="mc">${lit(p,74)}/></clipPath></defs><g transform="scale(1.5)"><circle r="74" fill="#10172a"/><g fill="#0a0f1d">${maria}</g><g clip-path="url(#mc)"><circle r="74" fill="url(#mg)"/><g fill="#cdbb94">${maria}</g></g></g>`;
 }
-const nix=t=>{const c=civil(t);return c+(t>=maghrib(c)?1:0)};
 const nextUp=()=>{const [t,n]=[[0,'New moon'],[180,'Full moon']].map(([a,n])=>[+A.SearchMoonPhase(a,new Date(T),31).date,n]).sort((x,y)=>x[0]-y[0])[0],k=nix(t)-nix(T);return n+' <b>'+(k<1?'today':'in '+k+(k>1?' nights':' night'))+'</b>'};
 function months(){
   const h=hij(T);if(!h){shown='';$('mt').textContent='Hijri calendar';$('ms').textContent='Available for 1440 to 1479';$('grid').innerHTML='';return}
@@ -291,7 +311,7 @@ let HEAD=null,S=null;
 const tide=t=>{const u=t-1.5*D,v=A.GeoMoon(new Date(u)),m=(384400/(Math.hypot(v.x,v.y,v.z)*149597870.7))**3,c=Math.cos(2*ph(u)*Math.PI/180);return Math.sqrt(m*m+.2116+.92*m*c)};
 const grade=a=>a>1.2?'Strong':a<.88?'Weak':'Medium';
 function tides(){
-  const a=tide(T),b=tide(T+D),c=civil(T),n0=c+(T>=maghrib(c)?1:0);
+  const a=tide(T),b=tide(T+D),n0=nix(T);
   $('tw').textContent=grade(a)+' tides, '+(Math.abs(b-a)<.02?'staying about the same':b>a?'getting stronger':'getting weaker')+' by the next night.';
   const h=hij(T);if(!h){$('tb').innerHTML=$('tx').innerHTML=$('tp').innerHTML='';return}
   const W=[];for(let i=0;i<mlen(h.m);i++)W.push(tide(maghrib(mstart(h.m)+i-1)+108e5));
@@ -377,29 +397,29 @@ function dates(){
   for(const e of EV)for(let y=0;y<3;y++){const i=at-at%12+y*12+e.k-1;if(i>479)break;const n=mstart(i)+e.d-1,len=e.n||mlen(i)-e.d+1;if(n+len>today){L.push({...e,n});break}}
   for(let i=at;i<at+3&&i<480;i++){const k=i%12+1;if(k===9)continue;const x=k===12?1:0,n=mstart(i)+12+x;if(n+3-x>today){L.push({...WHITE,nm:'White days of '+HM[k-1],n,t:WHITE.t+(x?' In Dhu al-Hijja the 13th is a day of Tashriq, so only the 14th and 15th are fasted.':'')});break}}
   L.sort((p,q)=>p.n-q.n);
-  $('dl2').innerHTML=L.map(e=>{const t=maghrib(e.n-1),q=hij(t+6e4),w=e.n-today;return `<li><details><summary><span><b>${e.nm}</b><small>${q.day} ${HM[q.month-1]} ${q.year}, ${w>0?'from':'since'} Maghrib on ${f(t,{...day,year:'numeric',timeZone:'Indian/Maldives'})}</small></span><span class="n">${w>0?`Starts in<strong>${w}</strong>${w===1?'night':'nights'}`:'<strong>Now</strong>'}</span></summary><div class="ex"><p>${e.t}</p>${e.h.map(quote).join('')}<button data-t="${t+108e5}">See it in the calendar</button></div></details></li>`}).join('');
+  $('dl2').innerHTML=L.map(e=>{const t=maghrib(e.n-1),q=hij(t+6e4),w=e.n-today;return `<li><details><summary><span><b>${e.nm}</b><small>${q.day} ${HM[q.month-1]} ${q.year}, ${w>0?'from':'since'} Maghrib on ${f(t,{...day,year:'numeric'})}</small></span><span class="n">${w>0?`Starts in<strong>${w}</strong>${w===1?'night':'nights'}`:'<strong>Now</strong>'}</span></summary><div class="ex"><p>${e.t}</p>${e.h.map(quote).join('')}<button data-t="${t+108e5}">See it in the calendar</button></div></details></li>`}).join('');
 }
 // Eclipses, worked out once when the Sky tab first opens
 let ecDone=false;
 function eclipses(){
   if(ecDone)return;ecDone=true;
-  const now=new Date(),mv=(t,o)=>new Date(t).toLocaleString('en-GB',{...o,timeZone:'Indian/Maldives'}),dt=t=>mv(t,{...day,year:'numeric'}),hr=t=>mv(t,tm),cap=x=>x[0].toUpperCase()+x.slice(1);
+  const now=new Date(),mv=f,dt=t=>mv(t,{...day,year:'numeric'}),hr=t=>mv(t,tm),cap=x=>x[0].toUpperCase()+x.slice(1);
   const pic=(so,k)=>so?`<svg viewBox="-32 -32 64 64" aria-hidden="true"><clipPath id="sc"><circle r="26.5"/></clipPath><circle r="26" fill="#ffd27a"/><circle cx="${k==='partial'?-12:0}" cy="${k==='partial'?-8:0}" r="${k==='annular'?20:k==='total'?24:25}" fill="#10172a" clip-path="url(#sc)"/></svg>`:`<svg viewBox="-32 -32 64 64" aria-hidden="true"><circle r="26" fill="${k==='total'?'#b9583f':'var(--moon)'}"/>${k==='partial'?'<clipPath id="lc"><circle r="26"/></clipPath><circle cx="-18" cy="-12" r="30" fill="#7d3a2b" clip-path="url(#lc)"/>':''}</svg>`;
   const row=(so,k,ti,li,ok)=>`<li>${pic(so,k)}<div><b>${ti}</b>${li.map((x,i)=>`<p${i===0&&ok?' class="y"':''}>${x}</p>`).join('')}</div></li>`;
   let o='';
-  // solar: next one anywhere, then the next one seen from Malé
-  const g=A.SearchGlobalSolarEclipse(now),l=A.SearchLocalSolarEclipse(now,MALE);
+  // solar: next one anywhere, then the next one seen from here
+  const g=A.SearchGlobalSolarEclipse(now),l=A.SearchLocalSolarEclipse(now,OBS);
   const same=Math.abs(+g.peak.date-+l.peak.time.date)<D/2;
-  if(!same)o+=row(1,g.kind,cap(g.kind)+' solar eclipse',['Not visible from Malé',dt(+g.peak.date)]);
+  if(!same)o+=row(1,g.kind,cap(g.kind)+' solar eclipse',['Not visible from '+pn(),dt(+g.peak.date)]);
   const vis=e=>e.altitude>0;
-  o+=row(1,l.kind,cap(l.kind)+' solar eclipse',['Visible from Malé',`${dt(+l.peak.time.date)}. ${vis(l.partial_begin)?'Begins '+hr(+l.partial_begin.time.date):'Already under way at sunrise'}, ${vis(l.peak)?'greatest '+hr(+l.peak.time.date)+', ':''}${vis(l.partial_end)?'ends '+hr(+l.partial_end.time.date):'still going at sunset'}.`,vis(l.peak)?`Up to ${Math.min(l.kind==='total'?100:99,Math.round(l.obscuration*100))}% of the sun’s face covered.`:'The greatest part is below the horizon in Malé.'],true);
+  o+=row(1,l.kind,cap(l.kind)+' solar eclipse',['Visible from '+pn(),`${dt(+l.peak.time.date)}. ${vis(l.partial_begin)?'Begins '+hr(+l.partial_begin.time.date):'Already under way at sunrise'}, ${vis(l.peak)?'greatest '+hr(+l.peak.time.date)+', ':''}${vis(l.partial_end)?'ends '+hr(+l.partial_end.time.date):'still going at sunset'}.`,vis(l.peak)?`Up to ${Math.min(l.kind==='total'?100:99,Math.round(l.obscuration*100))}% of the sun’s face covered.`:'The greatest part is below the horizon at '+pn()+'.'],true);
   // lunar: skip the faint penumbral ones
   let e=A.SearchLunarEclipse(now),first=true;
   for(let i=0;i<20;i++,e=A.NextLunarEclipse(e.peak)){
     if(e.kind==='penumbral')continue;
     const p=+e.peak.date,b=p-e.sd_partial*6e4,c=p+e.sd_partial*6e4,seen=[];for(let k=0;k<=24;k++){const t=b+(c-b)*k/24;if(look(t).alt>0)seen.push(t)}
     const ok=seen.length>0;
-    if(ok||first)o+=row(0,e.kind,cap(e.kind)+' lunar eclipse',[ok?'Visible from Malé':'Not visible from Malé',ok?`${dt(b)}, ${lab(b)[0].toLowerCase()+lab(b).slice(1)}. ${look(b).alt>0?'Begins '+hr(b):'Already under way at moonrise'}, ${look(p).alt>0?'greatest '+hr(p)+', ':''}${look(c).alt>0?'ends '+hr(c):'still going at moonset'}.`:dt(p),...(ok?[e.kind==='total'?'The whole moon goes into the Earth’s shadow and may look red.':`Up to ${Math.max(1,Math.round(e.obscuration*100))}% of the moon’s face in shadow.`]:[])],ok);
+    if(ok||first)o+=row(0,e.kind,cap(e.kind)+' lunar eclipse',[ok?'Visible from '+pn():'Not visible from '+pn(),ok?`${dt(b)}, ${lab(b)[0].toLowerCase()+lab(b).slice(1)}. ${look(b).alt>0?'Begins '+hr(b):'Already under way at moonrise'}, ${look(p).alt>0?'greatest '+hr(p)+', ':''}${look(c).alt>0?'ends '+hr(c):'still going at moonset'}.`:dt(p),...(ok?[e.kind==='total'?'The whole moon goes into the Earth’s shadow and may look red.':`Up to ${Math.max(1,Math.round(e.obscuration*100))}% of the moon’s face in shadow.`]:[])],ok);
     first=false;if(ok)break;
   }
   $('ec').innerHTML=o;
@@ -417,7 +437,7 @@ const show=(n,top)=>{
 };
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.to,true)};
 const DIR=['north','north-east','east','south-east','south','south-west','west','north-west'];
-const look=t=>{const e=A.Equator('Moon',new Date(t),MALE,true,true),h=A.Horizon(new Date(t),MALE,e.ra,e.dec,'normal');return{alt:h.altitude,az:h.azimuth}};
+const look=t=>{const e=A.Equator('Moon',new Date(t),OBS,true,true),h=A.Horizon(new Date(t),OBS,e.ra,e.dec,'normal');return{alt:h.altitude,az:h.azimuth}};
 const spot=(h,r=150)=>{const k=r*(90-h.alt)/90,a=(h.az-(HEAD??0))*Math.PI/180;return[(k*Math.sin(a)).toFixed(1),(-k*Math.cos(a)).toFixed(1)]};
 function dome(){
   if(tab==='stars')starmap();
@@ -426,12 +446,12 @@ function dome(){
   g+=`<path d="M0-150V150M-150 0H150" stroke="#3a4d7c" stroke-width="1" transform="rotate(${-(HEAD??0)})"/>`;
   g+=[['N','North',0],['E','East',90],['S','South',180],['W','West',270]].map(x=>{const [X,Y]=spot({alt:0,az:x[2]},HEAD==null?173:172);return `<text x="${X}" y="${Y}" text-anchor="middle" dominant-baseline="central" font-size="17" font-weight="600" fill="var(--ink)">${HEAD==null?x[1]:x[0]}</text>`}).join('');
   g+=`<path d="${pts.map((q,i)=>(i?'L':'M')+spot(q).join(' ')).join('')}" fill="none" stroke="var(--hot)" stroke-width="3" stroke-linecap="round" ${up?'':'stroke-dasharray="2 8"'}/>`;
-  for(const [q,w] of [[r,'Rises'],[e,'Sets']]){const [x,y]=spot({alt:0,az:q.az}),R=x>0;g+=`<circle cx="${x}" cy="${y}" r="6" fill="var(--hot)"/><text x="${+x+(R?-14:14)}" y="${+y+(y<-110?24:-14)}" text-anchor="${R?'end':'start'}" font-size="15" fill="var(--ink)">${w}</text>`}
+  for(const [q,w] of [[r,'Rises'],[e,'Sets']]){if(!q)continue;const [x,y]=spot({alt:0,az:q.az}),R=x>0;g+=`<circle cx="${x}" cy="${y}" r="6" fill="var(--hot)"/><text x="${+x+(R?-14:14)}" y="${+y+(y<-110?24:-14)}" text-anchor="${R?'end':'start'}" font-size="15" fill="var(--ink)">${w}</text>`}
   if(up){const [x,y]=spot(h);g+=`<g transform="translate(${x} ${y})"><circle r="21" fill="var(--hot)"/>${mini(p,16)}</g>`}
   else g+='<text y="34" text-anchor="middle" font-size="17" fill="var(--ink)">Below the horizon</text>';
   if(HEAD!=null)g+='<path d="M0-152L-11-134H11Z" fill="var(--ink)"/>';
   $('dome').innerHTML=g;
-  if(HEAD!=null){const to=up?h.az:r.az,d=mod(to-HEAD+180,360)-180,n=Math.round(Math.abs(d));
+  if(HEAD!=null){const to=up?h.az:r?r.az:h.az,d=mod(to-HEAD+180,360)-180,n=Math.round(Math.abs(d));
     $('cs').textContent=(up&&h.alt>=75?'The moon is almost straight up. ':n<=8?(up?'You are facing the moon. Look '+Math.round(h.alt)+'° up. ':'You are facing where it will rise. '):`Turn ${d>0?'right':'left'} ${n}°. `)+`You are facing ${Math.round(HEAD)%360}°.`}
 }
 // Stars for finding directions. Positions: J2000, [right ascension, declination, brightness] in degrees.
@@ -445,15 +465,17 @@ const GD={
   dipper:{n:'Big Dipper',a:'بنات نعش الكبرى',f:'north',b:'March to July',m:0,k:[0,1],l:[[0,1],[1,2],[2,3],[3,0],[3,4],[4,5],[5,6]],s:['Find seven stars shaped like a ladle: four make the bowl and three make the handle.','Take the two stars at the front of the bowl. Follow the line they make, out of the open top of the bowl, for about five times the gap between them. It leads to the Pole Star.']},
   cass:{n:'Cassiopeia',a:'ذات الكرسي',f:'north',b:'October to January',m:2,k:[1,2],l:[[0,1],[1,2],[2,3],[3,4]],s:['Find five stars in a zigzag. From Maldives it usually looks like the letter M.','From the middle star, follow the dashed line for about three fists. It leads to the Pole Star.']}};
 const RD=Math.PI/180,vec=([r,d])=>[Math.cos(d*RD)*Math.cos(r*RD),Math.cos(d*RD)*Math.sin(r*RD),Math.sin(d*RD)];
-for(const k in STR)STR[k]=STR[k].map(q=>({v:vec(q),m:q[2]}));const BV=BG.map(q=>({v:vec(q),m:q[2]}));
+for(const k in STR)STR[k]=STR[k].map(q=>({v:vec(q),m:q[2],d:q[1]}));const BV=BG.map(q=>({v:vec(q),m:q[2]}));
 // horizon directions as [north, east, up]
-const rotAt=t=>{const r=A.Rotation_EQJ_HOR(new Date(t),MALE).rot;return v=>[0,1,2].map(i=>(r[0][i]*v[0]+r[1][i]*v[1]+r[2][i]*v[2])*(i===1?-1:1))};
+const rotAt=t=>{const r=A.Rotation_EQJ_HOR(new Date(t),OBS).rot;return v=>[0,1,2].map(i=>(r[0][i]*v[0]+r[1][i]*v[1]+r[2][i]*v[2])*(i===1?-1:1))};
 const hz=v=>({alt:Math.asin(Math.max(-1,Math.min(1,v[2])))/RD,az:mod(Math.atan2(v[1],v[0])/RD,360)}),hv=(az,alt)=>[Math.cos(alt*RD)*Math.cos(az*RD),Math.cos(alt*RD)*Math.sin(az*RD),Math.sin(alt*RD)];
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],unit=a=>{const n=Math.hypot(...a);return a.map(x=>x/n)},mid=L=>unit([0,1,2].map(i=>L.reduce((s,q)=>s+q[i],0)));
-const sunAlt=t=>{const e=A.Equator('Sun',new Date(t),MALE,true,true);return A.Horizon(new Date(t),MALE,e.ra,e.dec,'normal').altitude};
-const clock=t=>new Date(t).toLocaleString('en-GB',{...tm,timeZone:'Indian/Maldives'}),dirOf=az=>DIR[Math.round(az/45)%8],offS=az=>mod(az+180,360)-180;
+const sunAlt=t=>{const e=A.Equator('Sun',new Date(t),OBS,true,true);return A.Horizon(new Date(t),OBS,e.ra,e.dec,'normal').altitude};
+const clock=t=>f(t,tm),dirOf=az=>DIR[Math.round(az/45)%8],offS=az=>mod(az+180,360)-180;
 let pick='',GV=0,GS='',WN={k:''};
 // for the next 24 hours: when each guide is clear of the haze in a dark sky, and when it stands highest
+// guides that climb high enough to be used from this latitude
+const LAT=()=>PLACE?PLACE.lat:4.175,can=()=>Object.keys(GD).filter(g=>g==='orion'||Math.min(...GD[g].k.map(i=>90-Math.abs(LAT()-STR[g][i].d)))>=12);
 function nights(){
   const st=6e5,k=Math.floor(T/st);if(WN.k===k)return WN;
   const w={k};for(const g in GD)w[g]={a:0,b:0,top:0,ta:-99};
@@ -464,32 +486,35 @@ function nights(){
   return WN=w;
 }
 function guide(){
-  const w=nights(),dark=sunAlt(T)<-10,now=g=>w[g].a&&w[g].a-T<1,keys=Object.keys(GD);
+  const w=nights(),dark=sunAlt(T)<-10,now=g=>w[g].a&&w[g].a-T<1,keys=can(),lat=LAT();if(!keys.includes(pick))pick='';
   const R0=rotAt(T),rank=g=>{if(!w[g].a)return 1e15;if(!now(g))return w[g].a;const al=hz(R0(STR[g][GD[g].m].v)).alt;return GD[g].f.includes('and')?(al<60?1:5):3};
   const order=[...keys].sort((a,b)=>rank(a)-rank(b));
   const g=GS=pick||order[0],d=GD[g],x=w[g],up=now(g),t=x.a?(up?T:x.a+(Math.min(x.b-x.a,72e5))/2):x.top;GV=up||!x.a?0:t;
   const R=rotAt(t),P=STR[g].map(q=>R(q.v)),main=hz(P[d.m]),pole=R(STR.pole[0].v),ch=hz(g==='canopus'?P[0]:mid(g==='cross'?P.slice(0,4):P)),west=main.az>180;
   $('stn').textContent=dark?'Blue dashes show where to look. A fist at arm’s length covers about 10° of sky.':'It is light outside now, so stars cannot be seen yet. '+(x.a?'The picture shows '+clock(t)+'.':'');
   // the line that gives the direction
-  let line=[],word='',aim=null;
-  if(d.f==='north'){const from=P[d.m];for(let i=0;i<=20;i++)line.push(unit(from.map((q,j)=>q*(1-i/20)+pole[j]*i/20)));line.push(hv(hz(pole).az,0));word='North';aim=0}
-  else if(g==='cross'){const a=P[1],b=P[0],o=unit(b.map((q,j)=>q-a[j]*dot(a,b)));const s0=Math.acos(dot(a,b))/RD;for(let i=0;i<90;i++){const s=(s0+i)*RD,q=a.map((z,j)=>z*Math.cos(s)+o[j]*Math.sin(s));line.push(q);if(q[2]<=0){const h=hz(q);line[line.length-1]=hv(h.az,0);aim=h.az;break}}word='South'}
+  let line=[],word='',aim=null;const low=pole[2]<=0;
+  if(d.f==='north'){const from=P[d.m];for(let i=0;i<=20;i++)line.push(unit(from.map((q,j)=>q*(1-i/20)+pole[j]*i/20)));if(low){const i=line.findIndex(q=>q[2]<=0),h=hz(line[i]);line=[...line.slice(0,i),hv(h.az,0)];aim=h.az}else{line.push(hv(hz(pole).az,0));aim=0}word='North'}
+  else if(g==='cross'){const a=P[1],b=P[0],o=unit(b.map((q,j)=>q-a[j]*dot(a,b)));const s0=Math.acos(dot(a,b))/RD,far=lat<-8?s0*4.5:90;for(let i=0;i<90;i++){const s=(s0+i)*RD,q=a.map((z,j)=>z*Math.cos(s)+o[j]*Math.sin(s));line.push(q);if(i>=far&&q[2]>0){aim=hz(q).az;line.push(hv(aim,0));break}if(q[2]<=0){const h=hz(q);line[line.length-1]=hv(h.az,0);aim=h.az;break}}word='South'}
   else if(d.f==='south'){for(let i=-24;i<=24;i++){const q=rotAt(x.top+i*9e5)(STR[g][d.m].v);if(q[2]>=0)line.push(q)}aim=180}
   else{const side=west?1:-1;for(let i=0;i<60;i++){const q=rotAt(t+side*i*9e5)(STR[g][d.m].v);line.push(q);if(q[2]<=0){const h=hz(q);line[line.length-1]=hv(h.az,0);aim=h.az;break}}word=west?'West':'East';if(g==='aquila')word='Nearly '+word.toLowerCase()}
   view({P,d,g,line,word,pole,R,ch,t});
   const face=Math.round(ch.az)%360,al=Math.round(ch.alt),fist=Math.max(1,Math.round(al/10));
   $('sh3').innerHTML=`${d.n} <span lang="ar">${d.a}</span>`;
   $('sf').textContent=!x.a?`Not visible tonight. The best evenings are ${d.b}.`:`${up?'Now':'At '+clock(t)}: ${al>=75?'almost straight overhead, slightly to the '+dirOf(ch.az):`look ${dirOf(ch.az)} (compass ${face}°), ${al}° up, about ${fist} fist${fist>1?'s':''}`}.`;
-  const st=[...d.s],top=clock(x.top),err=Math.round(Math.abs(offS(aim-180)));
+  const st=[...d.s],top=clock(x.top),err=Math.round(Math.abs(offS(aim-180))),nerr=Math.round(Math.abs(offS(aim??0))),side=aim==null?0:offS((west?270:90)-aim),fs=Math.max(1,Math.round(Math.abs(side)/10));
+  if(g==='cass'&&!inMV())st[0]='Find five stars in a zigzag, like a stretched letter W or M.';
+  if(g==='cross'&&lat<-8)st[1]='Follow the long side from the top star through the foot star, for about four and a half times its length. Then go straight down to the horizon.';
   if(g==='orion')st.push(`Follow the dashed line from the belt down to the horizon. That point is due ${word.toLowerCase()}.`,'This works from anywhere: the belt always rises due east and sets due west.');
-  if(g==='aquila')st.push(`Follow the dashed line down to the horizon. Due ${west?'west':'east'} is one fist to the ${west?'left':'right'} of that point.`);
+  if(g==='aquila'&&aim!=null)st.push(`Follow the dashed line down to the horizon. Due ${west?'west':'east'} is about ${fs} fist${fs>1?'s':''} to the ${side>0?'right':'left'} of that point.`);
   if(g==='cross')st.push(err<=6?`That point is south. ${up?'Right now':'At this time'} it is within ${Math.max(1,err)}° of due south.`:`That point is roughly south. The cross is leaning ${up?'now':'at this time'}, so it misses by about ${err}°. It is most exact when the cross stands upright, around ${top}.`);
-  if(g==='canopus')st.push(`It rises in the south-east and sets in the south-west. At its highest, around ${top}, it is due south, about ${Math.round(x.ta)}° up.`);
-  if(d.f==='north')st.push('North is straight below the Pole Star. From Malé it is only about 4° above the horizon, so haze often hides it, but the line still shows you north.');
+  if(g==='canopus'&&x.ta>5)st.push(`${lat>-35?'It rises in the south-east and sets in the south-west. ':''}At its highest, around ${top}, it is due south, about ${Math.round(x.ta)}° up.`);
+  if(d.f==='north')st.push(low?`The Pole Star is below your horizon, so the line stops where it meets the ground. That point is ${nerr<=6?'within '+Math.max(1,nerr)+'° of due north':'roughly north and misses by about '+nerr+'° at this time'}.`:`North is straight below the Pole Star. From ${pn()} it is ${hz(pole).alt<10?'only ':''}about ${Math.max(1,Math.round(hz(pole).alt))}° above the horizon${hz(pole).alt<10?', so haze often hides it, but the line still shows you north':''}.`);
   $('so').innerHTML=st.map(q=>`<li>${q}</li>`).join('');
-  $('sx').textContent=(d.f.includes('and')&&x.a&&main.alt>60?'It is high up at this time, so the direction is harder to judge. It is easier when it is lower. ':'')+(x.a?`Clear of the horizon haze in a dark sky ${up?'until '+clock(x.b):'from '+clock(x.a)+' to '+clock(x.b)}. `:'')+(x.a?`Best evenings: ${d.b}.`:'The picture shows how it looks in season.')+(d.f==='north'?' Scholars called the Pole Star al-Judayy and used it to find the qiblah.':'');
+  $('sx').textContent=(d.f.includes('and')&&x.a&&main.alt>60?'It is high up at this time, so the direction is harder to judge. It is easier when it is lower. ':'')+(x.a?`Clear of the horizon haze in a dark sky ${up?'until '+clock(x.b):'from '+clock(x.a)+' to '+clock(x.b)}. `:'')+(x.a?`Best evenings: ${d.b}.`:'The picture shows how it looks in season.')+(d.f==='north'&&!low?' Scholars called the Pole Star al-Judayy and used it to find the qiblah.':'');
   $('sgo').hidden=!GV;$('sgo').textContent='Go to '+clock(t);
   $('hw').textContent=live?'Now':'Back to now';
+  $('sgn').textContent=(['','One guide that works','Two guides that work','Three guides that work','Four guides that work','Five guides that work','Six guides that work'][keys.length])+' well from '+pn()+'.';
   $('sl').innerHTML=order.map(q=>{const z=w[q],h=hz(R0(STR[q][GD[q].m].v));return `<button data-k="${q}" aria-pressed="${q===g}"><b>${GD[q].n}</b><span lang="ar">${GD[q].a}</span><small>Shows ${GD[q].f}. ${!z.a?'Not visible tonight':now(q)?'Up now, '+(h.alt>75?'overhead':'in the '+dirOf(h.az)):'From '+clock(z.a)}.</small></button>`}).join('');
   SMAP={R,t,g,up,ch,n:d.n};starmap();
 }
@@ -528,7 +553,7 @@ function starmap(){
   o+=[['N','North',0],['E','East',90],['S','South',180],['W','West',270]].map(x=>{const [X,Y]=spot({alt:0,az:x[2]},HEAD==null?173:172);return `<text x="${X}" y="${Y}" text-anchor="middle" dominant-baseline="central" font-size="17" font-weight="600" fill="var(--ink)">${HEAD==null?x[1]:x[0]}</text>`}).join('');
   for(const b of BV){const h=hz(R(b.v));if(h.alt>0){const [x,y]=spot(h);o+=`<circle cx="${x}" cy="${y}" r="1.300" fill="#94a5c9"/>`}}
   let lb='';
-  for(const q in GD){const H=STR[q].map(z=>hz(R(z.v))),on=q===g,col=on?'var(--hot)':'var(--ink)';if(H[GD[q].m].alt<2)continue;
+  for(const q of can()){const H=STR[q].map(z=>hz(R(z.v))),on=q===g,col=on?'var(--hot)':'var(--ink)';if(H[GD[q].m].alt<2)continue;
     o+=`<path d="${GD[q].l.filter(([a,b])=>H[a].alt>0&&H[b].alt>0).map(([a,b])=>`M${spot(H[a]).join(' ')}L${spot(H[b]).join(' ')}`).join('')}" stroke="${col}" stroke-width="${on?2.5:1.5}" fill="none" ${q==='canopus'?'stroke-dasharray="2 4"':''}/>`;
     H.forEach((h,i)=>{if(h.alt>0){const [x,y]=spot(h);o+=`<circle cx="${x}" cy="${y}" r="${on?3:2.2}" fill="${col}"/>`}});
     const V=H.filter(h=>h.alt>0).map(h=>spot(h).map(Number)),x=V.reduce((s,z)=>s+z[0],0)/V.length,yt=Math.min(...V.map(z=>z[1])),yb=Math.max(...V.map(z=>z[1])),nm=GD[q].n.split(',')[0],cn=q==='canopus'?spot(H[0]).map(Number):0,w=nm.length*4+4;
@@ -540,16 +565,16 @@ function starmap(){
   else{const df=offS(ch.az-HEAD),m=Math.round(Math.abs(df));$('scs').textContent=(!up?'':ch.alt>=75?n+' is almost straight up. ':m<=8?`You are facing ${n}. Look ${Math.round(ch.alt)}° up. `:`Turn ${df>0?'right':'left'} ${m}° to face ${n}. `)+`You are facing ${Math.round(HEAD)%360}°.`}
 }
 function sky(p){
-  const h=look(T),up=h.alt>0,rs=(d,t,l)=>+A.SearchRiseSet('Moon',MALE,d,new Date(t),l).date;
-  const rise=up?rs(1,T+6e4,-2):rs(1,T,2),set=rs(-1,up?T:rise,2),top=+A.SearchHourAngle('Moon',MALE,0,new Date(rise)).time.date;
-  const mt=t=>new Date(t).toLocaleString('en-GB',{...tm,timeZone:'Indian/Maldives'});
-  const pts=[];for(let i=0;i<=48;i++){const q=look(rise+(set-rise)*i/48);pts.push({alt:Math.max(0,q.alt),az:q.az})}
-  S={h,up,p,pts,r:look(rise),e:look(set)};dome();
+  const h=look(T),up=h.alt>0,rs=(d,t,l)=>{const x=A.SearchRiseSet('Moon',OBS,d,new Date(t),l);return x?+x.date:0};
+  const rise=up?rs(1,T+6e4,-30):rs(1,T,30),set=rs(-1,up?T:rise||T,30),long=!rise||!set||set-rise>D,top=+A.SearchHourAngle('Moon',OBS,0,new Date(up?(long?T-D/2:rise):rise||T)).time.date;
+  const mt=t=>f(t,tm),a0=long?top-D/2:rise,a1=long?top+D/2:set;
+  const pts=[];for(let i=0;i<=48;i++){const q=look(a0+(a1-a0)*i/48);if(!long||q.alt>=0)pts.push({alt:Math.max(0,q.alt),az:q.az})}
+  S={h,up,p,pts,r:rise&&look(rise),e:set&&look(set)};dome();
   const w=DIR[Math.round(h.az/45)%8],al=Math.round(h.alt);
-  $('sw').textContent=up?(al>=75?`Almost straight overhead, ${al}° up, slightly to the ${w}.`:`${al<15?'Low':al<45?'Partway up':'High'} in the ${w}, ${al}° above the horizon.`):`Not in the sky. It rises at ${mt(rise)} in the ${DIR[Math.round(look(rise).az/45)%8]}.`;
+  $('sw').textContent=up?(al>=75?`Almost straight overhead, ${al}° up, slightly to the ${w}.`:`${al<15?'Low':al<45?'Partway up':'High'} in the ${w}, ${al}° above the horizon.`):rise?`Not in the sky. It rises ${rise-T>D?'on '+f(rise,day)+' ':''}at ${mt(rise)} in the ${DIR[Math.round(S.r.az/45)%8]}.`:'Not in the sky, and it does not rise here for many days.';
   $('sh').textContent=up?(al<75?'A fist held at arm’s length covers about 10° of sky, so look '+Math.max(1,Math.round(al/10))+(Math.round(al/10)>1?' fists':' fist')+' up from the horizon. ':'')+(T<top?'It is still climbing.':'It is going down.'):'The dotted line shows the path it will take.';
-  const az=up?h.az:look(rise).az;$('cn').innerHTML=`${up?'Compass direction':'It will rise at compass direction'} <b>${Math.round(az)%360}°</b> ${DIR[Math.round(az/45)%8]}`;
-  $('rs').innerHTML=[['Rises',rise],['Highest',top],['Sets',set]].map(x=>`<div><dt>${x[0]}</dt><dd>${mt(x[1])}<small>${lab(x[1])}</small></dd></div>`).join('');
+  const az=up||!rise?h.az:S.r.az;$('cn').innerHTML=`${up||!rise?'Compass direction':'It will rise at compass direction'} <b>${Math.round(az)%360}°</b> ${DIR[Math.round(az/45)%8]}`;
+  $('rs').innerHTML=[['Rises',rise],['Highest',top],['Sets',set]].map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]?mt(x[1]):'Not soon'}<small>${x[1]?lab(x[1]):''}</small></dd></div>`).join('');
 }
 const facts=()=>{
   const nm=+A.SearchMoonPhase(0,new Date(T),-31).date;
@@ -562,11 +587,11 @@ function draw(full=true){
   $('where').innerHTML=nextUp();
   $('when').textContent=(live?'Now, ':'')+f(T,{...day,year:'numeric'})+', '+f(T,tm);
   $('hij').textContent=h?lab(T)+' '+h.year:'';
-  const c0=civil(T),nx=T>=maghrib(c0)?maghrib(c0+1):maghrib(c0);$('mag').textContent='New night at Maghrib, '+new Date(nx).toLocaleString('en-GB',{...tm,timeZone:'Indian/Maldives'});
+  $('mag').textContent='New night at Maghrib, '+f(maghrib(nix(T)),tm);
   $('live').setAttribute('aria-pressed',live);$('live').textContent=live?'Now':'Back to now';
   for(const b of document.querySelectorAll('.vt')){b.disabled=live;b.textContent=live?'Viewing today':'View today'}
   $('scrub').value=(T-Date.now())/D;
-  if(document.activeElement!==$('date'))$('date').value=iso(new Date(T));
+  if(document.activeElement!==$('date'))$('date').value=iso(T);
   facts();
   $('ao').textContent=adj?(adj>0?'+':'−')+Math.abs(adj)+(Math.abs(adj)>1?' nights':' night'):'None';
   if(full){lists();months();tides();dates()}
@@ -589,16 +614,40 @@ const stop=()=>{cancelAnimationFrame(timer);timer=0;$('play').textContent='Play 
 const go=t=>{if(!isFinite(t))return;stop();live=false;T=t;draw()};
 const setAdj=n=>{adj=Math.max(-2,Math.min(2,n));try{localStorage.setItem('moon-hijri2-adj',adj)}catch(e){}draw()};
 const shift=k=>{const h=hij(T);if(!h)return;const m=h.m+k;if(m<0||m>479)return;go(maghrib(mstart(m)+Math.min(h.day,mlen(m))-2)+108e5)};
+// Location: asked for only after a tap, rounded to about 1 km, kept in this browser and never sent anywhere.
+const words=()=>{for(const e of document.querySelectorAll('.pn'))e.textContent=pn();
+  $('pl').textContent=PLACE?'My location':'Malé';$('pg').className=PLACE?'on':'';$('pm').className=PLACE?'':'on';$('pg').textContent=PLACE?'Update':'Use my location';
+  $('tnn').textContent=inMV()?'':' In some countries a compass points well away from true north, so turn on true north in your compass settings if you can.';
+  $('tsv').textContent=inMV()?'the Maldives Meteorological Service':'your local weather or marine service. Some seas have very small tides, and the strongest night can differ by a day or two';
+  let t='Now using Malé. Times are in Maldives time.';
+  if(PLACE){const q=(v,a,b)=>Math.abs(v).toFixed(2)+'° '+(v<0?b:a);t='Now using your location: '+q(PLACE.lat,'N','S')+', '+q(PLACE.lon,'E','W')+'.';
+    if(PLACE.tz!==ZONE())t='Your phone’s time zone has changed since your location was saved. If you have travelled, tap Update.';
+    else if(!sunset(civil(Date.now())))t+=' The sun does not rise and set here today, so a new night is counted from 6 pm by the sun. Follow your local mosque for prayer and fasting.'}
+  $('ps').textContent=t};
+const place=p=>{setPlace(p);try{p?localStorage.setItem(PK,JSON.stringify(p)):localStorage.removeItem(PK)}catch(e){}
+  ringKey=shown=evKey='';WN={k:''};ecDone=false;setStarts(NEWS?.starts);if(NEWS)news(NEWS);words();draw();if(tab==='sky')eclipses();room()};
+const locate=quiet=>{
+  if(window.claude){$('ps').textContent='Your location works in the website version of this app. This version uses Malé.';return}
+  if(!navigator.geolocation){$('ps').textContent='This browser cannot share your location.';return}
+  if(!quiet){$('pg').disabled=true;$('ps').textContent='Finding your location…'}
+  navigator.geolocation.getCurrentPosition(g=>{$('pg').disabled=false;const n=v=>Math.round(v*100)/100,p={lat:n(g.coords.latitude),lon:n(g.coords.longitude),tz:ZONE()};
+    if(quiet&&(!PLACE||PLACE.lat===p.lat&&PLACE.lon===p.lon&&PLACE.tz===p.tz))return;stop();place(p)},
+  e=>{$('pg').disabled=false;if(!quiet)$('ps').textContent=e.code===1?'Location was not allowed, so nothing has changed. To use it, allow location for this site in your phone’s settings, then try again.':'Your location could not be found. Check that location is turned on, then try again.'},{timeout:2e4,maximumAge:quiet?36e5:6e4})};
 function start(d){
   if(d&&isFinite(d.T)&&d.live===false){T=d.T;live=false}
   let tb=d?.tab;try{tb??=sessionStorage.getItem('moon-hijri2-tab')}catch(e){}
-  draw();show(tb);
+  words();draw();show(tb);
+  const panel=o=>{$('pp').hidden=!o;$('pb').setAttribute('aria-expanded',o);if(o)words()};
+  $('pb').onclick=()=>{const o=$('pp').hidden;panel(o);if(o)scrollTo(0,0)};$('pc').onclick=()=>panel(false);
+  $('pg').onclick=()=>locate();$('pm').onclick=()=>{stop();place(null)};
+  // already allowed: pick up a new place by itself when the app opens
+  if(PLACE&&!window.claude)navigator.permissions?.query({name:'geolocation'}).then(x=>x.state==='granted'&&locate(true)).catch(()=>{});
   document.fonts?.ready.then(room);addEventListener('resize',room);
   $('prev').onclick=()=>go(T-D);$('next').onclick=()=>go(T+D);
   $('live').onclick=()=>{stop();live=true;T=Date.now();draw()};
   $('scrub').oninput=e=>{stop();live=false;T=Date.now()+e.target.value*D;draw(false)};
   $('scrub').onchange=()=>draw();
-  $('date').onchange=e=>{const [y,m,x]=e.target.value.split('-').map(Number);if(y>2018&&y<2057){const n=new Date(T);go(+new Date(y,m-1,x,n.getHours(),n.getMinutes()))}};
+  $('date').onchange=e=>{const [y,m,x]=e.target.value.split('-').map(Number);if(y>2018&&y<2057){const n=T+(Date.UTC(y,m-1,x)/D-civil(T))*D;go(n+off(T)-off(n))}};
   $('play').onclick=()=>{
     if(timer){stop();draw();return}
     live=false;$('play').textContent='Pause';
@@ -664,7 +713,9 @@ document.addEventListener('dblclick',e=>e.preventDefault());
 let got=false,failed=false;
 const lamp=()=>{const on=navigator.onLine!==false;$('lamp').className=on&&got?'on':'';$('us').textContent=!on?'Offline. The moon still works, and updates return when you reconnect.':got?'Connected. Updates arrive by themselves.':failed?'Updates are unavailable here. The moon still works.':'Connecting…'};
 addEventListener('online',lamp);addEventListener('offline',lamp);lamp();
+let NEWS=null;
 const news=d=>{
+  NEWS=d;if(!inMV()){$('un').textContent='Hijri months here follow the Umm al-Qura calendar. Your country may announce different dates, and you can adjust them in the Calendar tab.';$('uc').textContent='';if(A){setStarts();shown='';draw()}return}
   $('un').textContent=typeof d.note==='string'?d.note:'';
   const c=Date.parse(d.checkedAt);$('uc').textContent=c?'Hijri dates last checked '+f(c,{...day,year:'numeric'})+'. ':'';
   if(typeof d.sourceUrl==='string'&&d.sourceUrl.startsWith('https://')){const a=document.createElement('a');a.href=d.sourceUrl;a.textContent=d.source||'Source';$('uc').append(a)}
