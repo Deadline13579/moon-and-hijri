@@ -186,10 +186,15 @@ blockquote{margin:16px 0 0;padding:16px;background:var(--mid);border-radius:12px
 #slot-stars #tc{margin-top:20px}#stars h2+p{margin-top:2px}.sq{border-top:1px solid var(--mid);padding-top:18px}.sq p+p{margin-top:8px}.sq [lang=ar]{font-size:23px;line-height:1.9}
 @media(min-width:820px){#stars .in{grid-template-columns:1fr 1fr}.sq{grid-column:1/-1}}
 </style>
+<style>
+.hand{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:center;margin-top:12px;background:var(--mid);border-radius:14px;padding:10px 14px 10px 10px}
+.hand svg{display:block;width:132px;height:132px;background:#000000;border-radius:10px}.hand p{font-size:15px}.hand b{display:block;font-weight:600;font-size:16px;margin-bottom:2px}
+#stars h4{font-size:17px;font-weight:600;margin:22px 0 0}
+</style>
 <section class="band" id="stars" data-tab="stars" hidden><div class="in">
 <div><h2>Find directions by the stars</h2><p id="stn" class="soft" aria-live="polite"></p>
 <svg id="fv" viewBox="0 0 360 330" role="img" aria-label="The chosen stars above the horizon, with a dashed line to the direction they show"></svg>
-<div class="row" style="margin-top:14px"><button id="hp">− 1 hour</button><button id="hw">Now</button><button id="hn">+ 1 hour</button></div><h3 id="sh3"></h3><p id="sf"></p><ol id="so"></ol><p id="sx" class="soft"></p><button id="sgo"></button>
+<div class="row" style="margin-top:14px"><button id="hp">− 1 hour</button><button id="hw">Now</button><button id="hn">+ 1 hour</button></div><h3 id="sh3"></h3><p id="sf"></p><div id="sk"></div><h4>What to look for</h4><ol id="so"></ol><div id="se"></div><p id="sx" class="soft"></p><button id="sgo"></button>
 <button id="scb" hidden>Start live compass</button><p id="scs" class="soft"></p></div>
 <div><h2>Choose your stars</h2><p class="soft" id="sgn"></p><div id="sl"></div></div>
 <div><h2>The whole sky</h2><p class="soft" id="smt"></p><svg id="sm" viewBox="-200 -200 400 400" role="img" aria-label="Map of the guide stars above you"></svg>
@@ -511,7 +516,7 @@ function guide(){
   const order=[...keys].sort((a,b)=>rank(a)-rank(b));
   const g=GS=pick||order[0],d=GD[g],x=w[g],up=now(g),t=x.a?(up?T:x.a+(Math.min(x.b-x.a,72e5))/2):x.top;GV=up||!x.a?0:t;
   const R=rotAt(t),P=STR[g].map(q=>R(q.v)),main=hz(P[d.m]),pole=R(STR.pole[0].v),ch=hz(g==='canopus'?P[0]:mid(g==='cross'?P.slice(0,4):P)),west=main.az>180;
-  $('stn').textContent=dark?'Blue dashes show where to look. A fist at arm’s length covers about 10° of sky.':'It is light outside now, so stars cannot be seen yet. '+(x.a?'The picture shows '+clock(t)+'.':'');
+  $('stn').textContent=dark?'Blue dashes show where to look.':'It is light outside now, so stars cannot be seen yet. '+(x.a?'The picture shows '+clock(t)+'.':'');
   // the line that gives the direction
   let line=[],word='',aim=null;const low=pole[2]<=0;
   if(d.f==='north'){const from=P[d.m];for(let i=0;i<=20;i++)line.push(unit(from.map((q,j)=>q*(1-i/20)+pole[j]*i/20)));if(low){const i=line.findIndex(q=>q[2]<=0),h=hz(line[i]);line=[...line.slice(0,i),hv(h.az,0)];aim=h.az}else{line.push(hv(hz(pole).az,0));aim=0}word='North'}
@@ -525,11 +530,11 @@ function guide(){
   const st=[...d.s],top=clock(x.top),err=Math.round(Math.abs(offS(aim-180))),nerr=Math.round(Math.abs(offS(aim??0))),side=aim==null?0:offS((west?270:90)-aim),fs=Math.max(1,Math.round(Math.abs(side)/10));
   if(g==='cass'&&!inMV())st[0]='Find five stars in a zigzag, like a stretched letter W or M.';
   if(g==='cross'&&lat<-8)st[1]='Follow the long side from the top star through the foot star, for about four and a half times its length. Then go straight down to the horizon.';
-  if(g==='orion')st.push(`Follow the dashed line from the belt down to the horizon. That point is due ${word.toLowerCase()}.`,'This works from anywhere: the belt always rises due east and sets due west.');
-  if(g==='aquila'&&aim!=null)st.push(`Follow the dashed line down to the horizon. Due ${west?'west':'east'} is about ${fs} fist${fs>1?'s':''} to the ${side>0?'right':'left'} of that point.`);
+  if(g==='orion')st.push('This works from anywhere: the belt always rises due east and sets due west.');
   if(g==='cross')st.push(err<=6?`That point is south. ${up?'Right now':'At this time'} it is within ${Math.max(1,err)}° of due south.`:`That point is roughly south. The cross is leaning ${up?'now':'at this time'}, so it misses by about ${err}°. It is most exact when the cross stands upright, around ${top}.`);
-  if(g==='canopus'&&x.ta>5)st.push(`${lat>-35?'It rises in the south-east and sets in the south-west. ':''}At its highest, around ${top}, it is due south, about ${Math.round(x.ta)}° up.`);
+  if(g==='canopus'&&x.ta>5)st.push(`${lat>-35?'It rises in the south-east and sets in the south-west. ':''}At its highest, ${sunAlt(x.top)>-10?'':'around '+top+', '}it is due south, about ${Math.round(x.ta)}° up.`);
   if(d.f==='north')st.push(low?`The Pole Star is below your horizon, so the line stops where it meets the ground. That point is ${nerr<=6?'within '+Math.max(1,nerr)+'° of due north':'roughly north and misses by about '+nerr+'° at this time'}.`:`North is straight below the Pole Star. From ${pn()} it is ${hz(pole).alt<10?'only ':''}about ${Math.max(1,Math.round(hz(pole).alt))}° above the horizon${hz(pole).alt<10?', so haze often hides it, but the line still shows you north':''}.`);
+  hands({g,d,x,up,t,al,face,fist,ch,word,aim,low,top,nerr,err,fs,side,west});
   $('so').innerHTML=st.map(q=>`<li>${q}</li>`).join('');
   $('sx').textContent=(d.f.includes('and')&&x.a&&main.alt>60?'It is high up at this time, so the direction is harder to judge. It is easier when it is lower. ':'')+(x.a?`Clear of the horizon haze in a dark sky ${up?'until '+clock(x.b):'from '+clock(x.a)+' to '+clock(x.b)}. `:'')+(x.a?`Best evenings: ${d.b}.`:'The picture shows how it looks in season.')+(d.f==='north'&&!low?' Scholars called the Pole Star al-Judayy and used it to find the qiblah.':'');
   $('sgo').hidden=!GV;$('sgo').textContent='Go to '+clock(t);
@@ -539,6 +544,53 @@ function guide(){
   SMAP={R,t,g,up,ch,n:d.n};starmap();
 }
 let SMAP=null;
+// Faceless stick figures that show the gestures. The side view is measured from the eye, so its angles and fists are true.
+const fig=(o,z)=>`<svg viewBox="${z?'12 40 110 110':'0 0 150 150'}" aria-hidden="true"><g fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${o}</g></svg>`;
+const ft=(x,y,t,c='var(--soft)',a='middle',z=13)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${z}" fill="${c}" stroke="none">${t}</text>`;
+const stard=(x,y)=>`<path transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" d="M0-8 2-2 8 0 2 2 0 8-2 2-8 0-2-2Z" fill="var(--hot)" stroke="none"/>`;
+const GND='<path d="M0 145H150" stroke="#3a4d7c" stroke-width="3"/>';
+const polar=(a,r)=>[30+r*Math.cos(a*RD),84-r*Math.sin(a*RD)];
+// one person from the side, holding n fists up from the horizon
+const sideman=(n,al)=>{const p=q=>q.map(v=>v.toFixed(1)).join(' '),arm=i=>`<path d="M30 100L${p(polar(i*10+5,46))}"/>`;
+  let o=GND+'<path d="M30 84H150" stroke="#5a6d9c" stroke-width="1.500" stroke-dasharray="3 5"/>'+ft(119,98,'Horizon','var(--soft)','end',11)+'<path d="M30 95V122M30 122L21 144M30 122L39 144"/><circle cx="30" cy="84" r="10" fill="var(--ink)" stroke="none"/>';
+  o+=n?arm(n-1)+(n>1?arm(n-2):''):'<path d="M30 100L40 120"/>';
+  for(let i=0;i<n;i++){const [x,y]=polar(i*10+5,52);o+=`<rect x="-6" y="-4" width="12" height="8" rx="2.500" fill="${i%2?'var(--ink)':'var(--hot)'}" stroke="#000000" stroke-width="1" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${-(i*10+5)})"/>`;}
+  if(al!=null){o+=`<path d="M${p(polar(al,n?62:16))}L${p(polar(al,70))}" stroke="var(--hot)" stroke-width="2" stroke-dasharray="1 5"/>`+stard(...polar(al,78))}
+  return o};
+const lower=al=>{const p=q=>q.map(v=>v.toFixed(1)).join(' '),a=Math.max(24,Math.min(al,80));
+  return sideman(0).replace('<path d="M30 100L40 120"/>','')+`<path d="M30 100L${p(polar(a,50))}" opacity=".4"/><path d="M30 100L${p(polar(0,56))}"/>`+stard(...polar(a,a>40?76:70))+
+  `<path d="M${p(polar(a-5,66))}A66 66 0 0 1 ${p(polar(7,66))}" stroke="var(--hot)" stroke-width="2.500"/><path d="M${p(polar(1,66))}l-5-8h10z" fill="var(--hot)" stroke="none"/>`};
+// a fist as you see it: four fingers wide, thumb tucked in
+const fistd=(x,y,k,rot=0)=>`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${k})" stroke="#000000" stroke-width="1.500"><rect x="-11" y="-16" width="22" height="32" rx="6" fill="var(--ink)"/><path d="M-3-8H11M-3 0H11M-3 8H11"/><rect x="-13" y="-10" width="9" height="19" rx="4.500" fill="var(--ink)"/></g>`;
+// one person from behind, with what is ahead, left and right
+const backman=(ahead,l,rt,out)=>GND+'<path d="M0 62H150" stroke="#5a6d9c" stroke-width="1.500" stroke-dasharray="3 5"/>'+(ahead?'<path d="M75 26l-8 12h16z" fill="var(--hot)" stroke="none"/>'+ft(75,19,ahead,'var(--hot)','middle',15):'')+
+  '<path d="M75 73V108M75 108L64 144M75 108L86 144"/><circle cx="75" cy="62" r="11" fill="var(--ink)" stroke="none"/>'+(out?'<path d="M75 82H28M75 82H122"/>'+ft(4,102,l,'var(--ink)','start')+ft(146,102,rt,'var(--ink)','end'):'<path d="M75 82L60 104M75 82L90 104"/>');
+const cap=q=>q[0].toUpperCase()+q.slice(1),hrow=(svg,b,t,z)=>`<div class="hand">${fig(svg,z)}<p><b>${b}</b>${t}</p></div>`;
+function hands({g,d,x,up,t,al,face,fist,ch,word,aim,low,top,nerr,err,fs,side,west}){
+  const nm=d.n.split(',')[0],the=(g==='dipper'||g==='cross'?'The ':'')+nm;if(!x.a){$('sk').innerHTML=$('se').innerHTML='';return}
+  const wh=dirOf(ch.az),L=[];
+  if(al>=75)L.push(hrow(sideman(0,al),'1. Look up',`Lean your head back. ${the} is almost straight above you, slightly to the ${wh}. You do not need to count fists.`));
+  else{
+    L.push(hrow(backman(cap(wh)),'1. Turn',`Stand and face ${wh}, compass ${face}°. No compass? The sun sets roughly in the west.`));
+    L.push(hrow(sideman(1)+'<path d="M84 74L98 60" stroke="#5a6d9c" stroke-width="1.500"/><circle cx="110" cy="38" r="31" fill="#111a30" stroke="#5a6d9c" stroke-width="1.500"/>'+fistd(97,38,.95)+'<path d="M110 23h4v30h-4" stroke="var(--hot)" stroke-width="2"/>'+ft(117,43,'10°','var(--hot)','start',13),'2. Make a fist','Stretch your arm out straight. Close one eye. Rest the bottom of your fist on the horizon, where the sky meets the sea.'));
+    L.push(hrow(sideman(fist,al),fist>1?`3. Count ${fist} fists up`:'3. Look just above it',fist>1?`Put one fist on top of the other${fist>2?', swapping hands as you climb':''}. Keep both arms straight. ${the} is near the top of fist ${fist}.`:`${the} is low, near the top of your first fist.`,al<27));
+  }
+  $('sk').innerHTML=`<h4>Find it with your hands</h4>${L.join('')}<p class="soft" style="font-size:15px;margin-top:10px">${al>=75?'':'It works for children too, because smaller hands come with shorter arms. To check yours, count from the horizon to straight above you. It should be about 9 fists.'}</p>`;
+  const E=[];
+  if(g==='canopus'||g==='cass'){const c=g==='canopus',n=3,w=c?29:33,x0=c?24:25;let o=stard(12,62)+stard(138,62);
+    for(let i=0;i<n;i++)o+=fistd(x0+w*i+w/2,62,w/33,90);if(c)o+=`<g clip-path="inset(0)"><svg x="${x0+w*3}" y="40" width="${w/2+2}" height="44" viewBox="${x0+w*3} 40 ${w/2+2} 44">${fistd(x0+w*3.5,62,w/33,90)}</svg></g>`;
+    o+=ft(4,98,c?'Sirius':'Middle star','var(--ink)','start',12)+ft(146,98,c?'Canopus':'Pole Star','var(--hot)','end',12);
+    E.push(hrow(o,'Measure between stars',c?'Turn your fist sideways so your knuckles point from Sirius to Canopus. Move along three and a half fists.':'Turn your fist sideways so your knuckles point along the dashed line. Move along three fists.'))}
+  const way=d.f==='north'?'north':d.f==='south'?'south':west?'west':'east',i=['north','east','south','west'].indexOf(way),W4=['North','East','South','West'],about=d.f==='north'&&low&&nerr>6||g==='cross'&&err>6?'roughly ':'';
+  const noTop=g==='canopus'&&sunAlt(x.top)>-10;
+  if(noTop)E.push(hrow(backman(cap(wh)),'Roughly south',`Canopus points exactly south only at its highest, and that is in daylight at the moment. ${up?'Now':'At '+clock(t)} it is in the ${wh}, so use another guide for an exact direction.`));
+  else if(aim!=null){
+    const how=g==='canopus'?`Around ${top}, when Canopus is highest, point at it. Lower your arm straight down to the horizon.`:g==='aquila'?`Point at Altair and lower your arm along the dashed line to the horizon. Then move ${fs} fist${fs>1?'s':''} to the ${side>0?'right':'left'}.`:d.f==='north'&&!low?'Point at the Pole Star, at the end of the dashed line. Lower your arm straight down to the horizon.':`Point at ${g==='orion'?'the belt':'the stars'} and lower your arm along the dashed line to the horizon.`;
+    const la=d.f==='north'&&!low?24:al;
+    E.push(hrow(lower(la),'Lower your arm',`${how} That is ${about}<b style="display:inline">${way}</b>.`,la<29),
+      hrow(backman(W4[i],W4[(i+3)%4],W4[(i+1)%4],true),'Find the other directions',`Face ${way} and hold your arms out. Your right hand points ${W4[(i+1)%4].toLowerCase()} and your left hand points ${W4[(i+3)%4].toLowerCase()}. Behind you is ${W4[(i+2)%4].toLowerCase()}.`))}
+  $('se').innerHTML=E.join('');
+}
 // what you see facing the stars, with the horizon at the bottom
 function view({P,d,g,line,word,pole,R,ch,t}){
   const W=360,H=330,north=d.f==='north',end=line.length?hz(line[line.length-1]):null;
@@ -624,7 +676,7 @@ const room=()=>{
   fit('when',['Now, Wed, 30 Dec 2026, 10:00 pm']);
   fit('sw',['Almost straight overhead, 88° up, slightly to the north-west.','Partway up in the north-west, 44° above the horizon.','Not in the sky. It rises at 10:00 pm in the north-east.']);
   fit('sh',['A fist held at arm’s length covers about 10° of sky, so look 7 fists up from the horizon. It is still climbing.','The dotted line shows the path it will take.']);
-  fit('stn',['Blue dashes show where to look. A fist at arm’s length covers about 10° of sky.','It is light outside now, so stars cannot be seen yet. The picture shows 10:00 pm.']);
+  fit('stn',['Blue dashes show where to look.','It is light outside now, so stars cannot be seen yet. The picture shows 10:00 pm.']);
 };
 // If anything above a button still changes height, scroll by the same amount so the button stays under the finger
 let held=null;
